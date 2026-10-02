@@ -38,7 +38,7 @@ export interface Environment {
 
 // ─── Flags ────────────────────────────────────────────────────────────────────
 
-export type FlagType = 'boolean' | 'string' | 'number' | 'json';
+export type FlagType = "boolean" | "string" | "number" | "json";
 
 export interface Flag {
   id: string;
@@ -86,7 +86,6 @@ export interface Plan {
   maxEnvironments: number | null;
   maxEvaluationsMonth: number | null;
   maxAssetStorageMb: number | null;
-  hasSse: boolean;
   priceUsd: number;
 }
 

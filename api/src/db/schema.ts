@@ -157,7 +157,6 @@ export const plans = pgTable('plans', {
   maxEnvironments: integer('max_environments'),
   maxEvaluationsMonth: integer('max_evaluations_month'),
   maxAssetStorageMb: integer('max_asset_storage_mb'),
-  hasSse: boolean('has_sse').notNull().default(false),
   priceUsd: integer('price_usd').notNull().default(0),
 });
 

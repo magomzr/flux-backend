@@ -17,7 +17,6 @@ const PLANS = [
     maxEnvironments: 3,
     maxEvaluationsMonth: null as number | null,
     maxAssetStorageMb: null as number | null,
-    hasSse: false,
     priceUsd: 0,
   },
 ] as const;
@@ -44,7 +43,6 @@ export class BillingSeed implements OnApplicationBootstrap {
             maxEnvironments: sql`excluded.max_environments`,
             maxEvaluationsMonth: sql`excluded.max_evaluations_month`,
             maxAssetStorageMb: sql`excluded.max_asset_storage_mb`,
-            hasSse: sql`excluded.has_sse`,
             priceUsd: sql`excluded.price_usd`,
           },
         });

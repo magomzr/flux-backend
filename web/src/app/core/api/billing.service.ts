@@ -9,7 +9,6 @@ export interface CostEstimate {
   baseCostUsd: number;
   overageCostUsd: number;
   totalCostUsd: number;
-  hasSse: boolean;
   breakdown: Record<string, number>;
 }
 

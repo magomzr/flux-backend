@@ -89,7 +89,6 @@ export class ApiKeyCacheService {
         environmentId: sdkApiKeys.environmentId,
         expiresAt: sdkApiKeys.expiresAt,
         tenantId: projects.tenantId,
-        hasSse: plans.hasSse,
       })
       .from(sdkApiKeys)
       .innerJoin(environments, eq(sdkApiKeys.environmentId, environments.id))
@@ -112,7 +111,6 @@ export class ApiKeyCacheService {
     return rows.map((row) => ({
       environmentId: row.environmentId,
       tenantId: row.tenantId,
-      hasSse: false,
       expiresAt: row.expiresAt,
       _hash: row.keyHash,
     }));

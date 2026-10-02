@@ -13,7 +13,6 @@ export interface EnvironmentCache {
 export interface CachedApiKey {
   environmentId: string;
   tenantId: string;
-  hasSse: boolean;
   expiresAt: Date | null;
 }
 

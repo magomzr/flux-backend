@@ -10,7 +10,6 @@ const mockPlanStudio = {
   maxEnvironments: 10,
   maxEvaluationsMonth: null,
   maxAssetStorageMb: null,
-  hasSse: true,
   priceUsd: 4900,
 };
 
@@ -22,7 +21,6 @@ const mockPlanScale = {
   maxEnvironments: null,
   maxEvaluationsMonth: 1_000_000,
   maxAssetStorageMb: 5000,
-  hasSse: true,
   priceUsd: 9900,
 };
 
