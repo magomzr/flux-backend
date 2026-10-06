@@ -4,6 +4,7 @@ import { Router } from "@angular/router";
 import { TenantsService } from "../../core/api/tenants.service";
 import { BillingService } from "../../core/api/billing.service";
 import type { Tenant, Plan } from "../../core/models/api.models";
+import { TranslatePipe } from "@ngx-translate/core";
 
 interface NewTenantCredentials {
   tenantName: string;
@@ -30,12 +31,11 @@ function generatePassword(): string {
 
 @Component({
   selector: "app-tenant-list",
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: "tenant-list.html",
 })
 export class TenantList implements OnInit {
   private readonly tenantsService = inject(TenantsService);
-  private readonly billingService = inject(BillingService);
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
 

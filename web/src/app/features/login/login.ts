@@ -2,10 +2,11 @@ import { Component, inject, signal } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { Router } from "@angular/router";
 import { AuthService } from "../../core/auth/auth.service";
+import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
   selector: "app-login",
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: "login.html",
 })
 export class Login {

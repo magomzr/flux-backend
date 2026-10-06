@@ -1,0 +1,27 @@
+{
+  "title": "Flux - Plataforma de feature flags",
+  "mode": {
+    "light": "Modo claro",
+    "dark": "Modo oscuro"
+  },
+  "login": {
+    "title": "flux",
+    "description": "Feature flags para tus productos",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "tu@correo.com",
+    "password": "Contraseña",
+    "submitButton": "Ingresar",
+    "submitLoading": "Ingresando..."
+  },
+  "tenants": {
+    "title": "Tenants",
+    "counter": "{{number}} en total",
+    "newTenantButton": "Nuevo tenant",
+    "table": {
+      "name": "Nombre",
+      "slug": "Slug",
+      "email": "Correo electrónico",
+      "status": "Estado"
+    }
+  }
+}

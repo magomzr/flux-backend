@@ -6,9 +6,11 @@
     <!-- Logo / marca -->
     <div class="mb-8 text-center">
       <span class="text-2xl font-semibold tracking-tight" style="color: var(--text-primary)"
-        >flux</span
+        >{{ 'login.title' | translate }}</span
       >
-      <p class="mt-1 text-sm" style="color: var(--text-muted)">Feature flags para tus productos</p>
+      <p class="mt-1 text-sm" style="color: var(--text-muted)">
+        {{ 'login.description' | translate }}
+      </p>
     </div>
 
     <!-- Card -->
@@ -22,13 +24,13 @@
             class="text-xs font-medium uppercase tracking-wider"
             style="color: var(--text-muted)"
           >
-            Correo electrónico
+            {{ 'login.email' | translate }}
           </label>
           <input
             type="email"
             formControlName="email"
             autocomplete="email"
-            placeholder="you@company.com"
+            placeholder="{{ 'login.emailPlaceholder' | translate }}"
             class="w-full rounded-lg px-3 py-2 text-sm border transition-colors focus:outline-none focus:ring-2"
             style="
               background-color: var(--input-bg);
@@ -44,7 +46,7 @@
             class="text-xs font-medium uppercase tracking-wider"
             style="color: var(--text-muted)"
           >
-            Contraseña
+            {{ 'login.password' | translate }}
           </label>
           <input
             type="password"
@@ -80,7 +82,8 @@
           class="w-full text-white text-sm font-medium rounded-lg px-4 py-2.5 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           style="background-color: var(--accent)"
         >
-          @if (loading()) { Ingresando... } @else { Ingresar }
+          @if (loading()) { {{ 'login.submitLoading' | translate }} } @else { {{
+          'login.submitButton' | translate }} }
         </button>
       </form>
     </div>
