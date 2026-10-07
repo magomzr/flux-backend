@@ -3,7 +3,6 @@
   style="background-color: var(--bg-base)"
 >
   <div class="w-full max-w-sm">
-    <!-- Logo / marca -->
     <div class="mb-8 text-center">
       <span class="text-2xl font-semibold tracking-tight" style="color: var(--text-primary)"
         >{{ 'login.title' | translate }}</span
@@ -12,8 +11,6 @@
         {{ 'login.description' | translate }}
       </p>
     </div>
-
-    <!-- Card -->
     <div
       class="rounded-xl p-6 border"
       style="background-color: var(--bg-surface); border-color: var(--border)"
@@ -40,7 +37,6 @@
             "
           />
         </div>
-
         <div class="space-y-1">
           <label
             class="text-xs font-medium uppercase tracking-wider"
@@ -72,7 +68,7 @@
             border-color: var(--danger);
           "
         >
-          {{ error() }}
+          {{ error() | translate }}
         </p>
         }
 

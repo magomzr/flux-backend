@@ -1,8 +1,29 @@
 {
   "title": "Flux - Plataforma de feature flags",
-  "mode": {
-    "light": "Modo claro",
-    "dark": "Modo oscuro"
+  "navbar": {
+    "title": "flux",
+    "mode": {
+      "light": "Modo claro",
+      "dark": "Modo oscuro"
+    },
+    "changePassword": "Cambiar contraseña",
+    "signOut": "Cerrar sesión"
+  },
+  "changePasswordModal": {
+    "title": "Cambiar contraseña",
+    "currentPassword": {
+      "label": "Contraseña actual"
+    },
+    "newPassword": {
+      "label": "Nueva contraseña",
+      "placeholder": "Mín. 8 caracteres"
+    },
+    "buttons": {
+      "cancel": "Cancelar",
+      "update": "Actualizar",
+      "loading": "Guardando..."
+    },
+    "success": "Contraseña actualizada exitosamente"
   },
   "login": {
     "title": "flux",
@@ -11,7 +32,9 @@
     "emailPlaceholder": "tu@correo.com",
     "password": "Contraseña",
     "submitButton": "Ingresar",
-    "submitLoading": "Ingresando..."
+    "submitLoading": "Ingresando...",
+    "wrongEmailOrPassword": "Contraseña o correo electrónico incorrectos",
+    "generalError": "Algo salió mal. Intenta de nuevo"
   },
   "tenants": {
     "title": "Tenants",
@@ -21,7 +44,16 @@
       "name": "Nombre",
       "slug": "Slug",
       "email": "Correo electrónico",
-      "status": "Estado"
+      "status": "Estado",
+      "actions": {
+        "users": "Usuarios",
+        "deactivate": "Desactivar",
+        "delete": "Eliminar"
+      }
+    },
+    "status": {
+      "active": "Activo",
+      "inactive": "Inactivo"
     }
   }
 }

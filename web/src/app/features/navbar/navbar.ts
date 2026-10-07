@@ -13,11 +13,11 @@ interface NavItem {
 }
 
 @Component({
-  selector: "app-shell",
+  selector: "app-navbar",
   imports: [RouterOutlet, RouterLink, RouterLinkActive, ReactiveFormsModule, TranslatePipe],
-  templateUrl: "shell.html",
+  templateUrl: "navbar.html",
 })
-export class Shell {
+export class Navbar {
   private readonly auth = inject(AuthService);
   private readonly authMe = inject(AuthMeService);
   private readonly fb = inject(FormBuilder);

@@ -29,13 +29,11 @@ export class Login {
     this.error.set(null);
 
     this.auth.login(this.form.getRawValue()).subscribe({
-      next: () => this.router.navigate(["/"]),
+      next: () => {
+        this.auth.isInternal() ? this.router.navigate(["/tenants"]) : this.router.navigate(["/"]);
+      },
       error: (err) => {
-        this.error.set(
-          err.status === 401
-            ? "Contraseña o correo electrónico incorrectos"
-            : "Algo salió mal. Intenta de nuevo.",
-        );
+        this.error.set(err.status === 401 ? "login.wrongEmailOrPassword" : "login.generalError");
         this.loading.set(false);
       },
     });

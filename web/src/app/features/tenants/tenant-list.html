@@ -3,7 +3,7 @@
   <div class="flex items-center justify-between mb-6">
     <div>
       <h1 class="text-lg font-semibold" style="color: var(--text-primary)">
-        {{ 'tenants.title' | translate}}
+        {{ 'tenants.title' | translate }}
       </h1>
       <p class="text-sm mt-0.5" style="color: var(--text-muted)">
         {{ 'tenants.counter' | translate:{number: tenants().length} }}
@@ -14,7 +14,7 @@
       class="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
       style="background-color: var(--accent); color: var(--accent-fg)"
     >
-      {{ 'tenants.newTenantButton' | translate}}
+      {{ 'tenants.newTenantButton' | translate }}
     </button>
   </div>
 
@@ -232,25 +232,25 @@
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium"
             style="color: var(--text-muted)"
           >
-            {{ 'tenants.table.name' | translate}}
+            {{ 'tenants.table.name' | translate }}
           </th>
           <th
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium"
             style="color: var(--text-muted)"
           >
-            {{ 'tenants.table.slug' | translate}}
+            {{ 'tenants.table.slug' | translate }}
           </th>
           <th
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium"
             style="color: var(--text-muted)"
           >
-            {{ 'tenants.table.email' | translate}}
+            {{ 'tenants.table.email' | translate }}
           </th>
           <th
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium"
             style="color: var(--text-muted)"
           >
-            {{ 'tenants.table.status' | translate}}
+            {{ 'tenants.table.status' | translate }}
           </th>
           <th class="px-4 py-3"></th>
         </tr>
@@ -275,7 +275,7 @@
                 class="w-1.5 h-1.5 rounded-full"
                 style="background-color: var(--success-fg)"
               ></span>
-              Activo
+              {{ 'tenants.status.active' | translate }}
             </span>
             } @else {
             <span class="inline-flex items-center gap-1.5 text-xs" style="color: var(--text-muted)">
@@ -283,7 +283,7 @@
                 class="w-1.5 h-1.5 rounded-full"
                 style="background-color: var(--text-muted)"
               ></span>
-              Inactivo
+              {{ 'tenants.status.inactive' | translate }}
             </span>
             }
           </td>
@@ -294,7 +294,7 @@
                 class="text-xs transition-colors cursor-pointer"
                 style="color: var(--accent-text)"
               >
-                Usuarios
+                {{ 'tenants.table.actions.users' | translate }}
               </button>
               @if (tenant.isActive) {
               <button
@@ -302,7 +302,7 @@
                 class="text-xs transition-colors cursor-pointer"
                 style="color: var(--danger-fg)"
               >
-                Desactivar
+                {{ 'tenants.table.actions.deactivate' | translate }}
               </button>
               }
               <button
@@ -310,7 +310,7 @@
                 class="text-xs transition-colors cursor-pointer"
                 style="color: var(--danger-fg)"
               >
-                Eliminar
+                {{ 'tenants.table.actions.delete' | translate }}
               </button>
             </div>
           </td>

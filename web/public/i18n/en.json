@@ -1,8 +1,29 @@
 {
   "title": "Flux - Feature flag management platform",
-  "mode": {
-    "light": "Light mode",
-    "dark": "Dark mode"
+  "navbar": {
+    "title": "flux",
+    "mode": {
+      "light": "Light mode",
+      "dark": "Dark mode"
+    },
+    "changePassword": "Change password",
+    "signOut": "Sign out"
+  },
+  "changePasswordModal": {
+    "title": "Change password",
+    "currentPassword": {
+      "label": "Current password"
+    },
+    "newPassword": {
+      "label": "New password",
+      "placeholder": "Min. 8 characters"
+    },
+    "buttons": {
+      "cancel": "Cancel",
+      "update": "Update",
+      "loading": "Updating..."
+    },
+    "success": "Password updated successfully"
   },
   "login": {
     "title": "flux",
@@ -11,7 +32,9 @@
     "emailPlaceholder": "you@company.com",
     "password": "Password",
     "submitButton": "Sign in",
-    "submitLoading": "Signing in..."
+    "submitLoading": "Signing in...",
+    "wrongEmailOrPassword": "Invalid email or password",
+    "generalError": "Something went wrong. Try again"
   },
   "tenants": {
     "title": "Tenants",
@@ -21,7 +44,16 @@
       "name": "Name",
       "slug": "Slug",
       "email": "Email",
-      "status": "Status"
+      "status": "Status",
+      "actions": {
+        "users": "Users",
+        "deactivate": "Deactivate",
+        "delete": "Delete"
+      }
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
     }
   }
 }
