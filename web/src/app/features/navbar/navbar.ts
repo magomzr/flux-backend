@@ -53,7 +53,9 @@ export class Navbar {
       },
       error: (err) => {
         this.pwError.set(
-          err.status === 401 ? "Current password is incorrect." : "Something went wrong.",
+          err.status === 401
+            ? "changePasswordModal.errors.currentPasswordIncorrect"
+            : "changePasswordModal.errors.general",
         );
         this.pwSaving.set(false);
       },
@@ -74,13 +76,13 @@ export class Navbar {
     // Roles internos
     if (auth.isInternal()) {
       items.push({
-        label: "Tenants",
+        label: "navbar.nav.tenants",
         path: "/tenants",
         icon: "M3 21h18M3 7v14M21 7v14M6 21V10M10 21V10M14 21V10M18 21V10M3 7l9-4 9 4",
       });
       if (auth.isOps()) {
         items.push({
-          label: "Auditoría",
+          label: "navbar.nav.audit",
           path: "/audit",
           icon: "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 5h6M9 14l2 2 4-4",
         });
@@ -90,7 +92,7 @@ export class Navbar {
 
     // Roles de tenant — siempre ven proyectos
     items.push({
-      label: "Proyectos",
+      label: "navbar.nav.projects",
       path: "/projects",
       icon: "M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z",
     });
@@ -98,7 +100,7 @@ export class Navbar {
     // Team — solo tenant_admin
     if (auth.hasPermission("write:user")) {
       items.push({
-        label: "Equipo",
+        label: "navbar.nav.team",
         path: "/users",
         icon: "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75",
       });
@@ -107,7 +109,7 @@ export class Navbar {
     // Billing — solo tenant_admin
     if (auth.hasPermission("read:billing") && auth.hasPermission("write:billing")) {
       items.push({
-        label: "Facturación",
+        label: "navbar.nav.billing",
         path: "/billing",
         icon: "M21 4H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM1 10h22",
       });
@@ -116,7 +118,7 @@ export class Navbar {
     // Audit — tenant_admin y developer
     if (auth.hasPermission("read:audit")) {
       items.push({
-        label: "Auditoría",
+        label: "navbar.nav.audit",
         path: "/audit",
         icon: "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 5h6M9 14l2 2 4-4",
       });

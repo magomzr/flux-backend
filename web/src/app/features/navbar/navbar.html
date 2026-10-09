@@ -28,7 +28,7 @@
         >
           <path [attr.d]="item.icon" />
         </svg>
-        {{ item.label }}
+        {{ item.label | translate }}
       </a>
       }
     </nav>
@@ -167,7 +167,7 @@
           border: 1px solid var(--danger-fg);
         "
       >
-        {{ pwError() }}
+        {{ pwError() | translate }}
       </p>
       } @if (pwSuccess()) {
       <p

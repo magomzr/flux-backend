@@ -2,6 +2,13 @@
   "title": "Flux - Plataforma de feature flags",
   "navbar": {
     "title": "flux",
+    "nav": {
+      "tenants": "Tenants",
+      "audit": "Auditoría",
+      "projects": "Proyectos",
+      "team": "Equipo",
+      "billing": "Facturación"
+    },
     "mode": {
       "light": "Modo claro",
       "dark": "Modo oscuro"
@@ -23,7 +30,11 @@
       "update": "Actualizar",
       "loading": "Guardando..."
     },
-    "success": "Contraseña actualizada exitosamente"
+    "success": "Contraseña actualizada exitosamente",
+    "errors": {
+      "currentPasswordIncorrect": "La contraseña actual es incorrecta.",
+      "general": "Algo salió mal."
+    }
   },
   "login": {
     "title": "flux",

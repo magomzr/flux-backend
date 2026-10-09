@@ -2,6 +2,13 @@
   "title": "Flux - Feature flag management platform",
   "navbar": {
     "title": "flux",
+    "nav": {
+      "tenants": "Tenants",
+      "audit": "Audit log",
+      "projects": "Projects",
+      "team": "Team",
+      "billing": "Billing"
+    },
     "mode": {
       "light": "Light mode",
       "dark": "Dark mode"
@@ -23,7 +30,11 @@
       "update": "Update",
       "loading": "Updating..."
     },
-    "success": "Password updated successfully"
+    "success": "Password updated successfully",
+    "errors": {
+      "currentPasswordIncorrect": "Current password is incorrect.",
+      "general": "Something went wrong."
+    }
   },
   "login": {
     "title": "flux",
