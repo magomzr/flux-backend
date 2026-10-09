@@ -4,10 +4,11 @@ import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { ProjectsService } from "../../core/api/projects.service";
 import { AuthService } from "../../core/auth/auth.service";
 import type { Project } from "../../core/models/api.models";
+import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
   selector: "app-project-list",
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: "project-list.html",
 })
 export class ProjectList implements OnInit {
@@ -75,7 +76,9 @@ export class ProjectList implements OnInit {
           this.saving.set(false);
         },
         error: (err) => {
-          this.formError.set(err.status === 409 ? "Este slug ya está en uso." : "Algo salió mal.");
+          this.formError.set(
+            err.status === 409 ? "projects.errors.slugTaken" : "projects.errors.general",
+          );
           this.saving.set(false);
         },
       });

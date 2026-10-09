@@ -24,10 +24,11 @@
     class="border rounded-xl p-5 mb-6"
     style="background-color: var(--bg-surface); border-color: var(--border)"
   >
-    <h2 class="text-sm font-medium mb-1" style="color: var(--text-primary)">Nuevo tenant</h2>
+    <h2 class="text-sm font-medium mb-1" style="color: var(--text-primary)">
+      {{ 'tenants.form.title' | translate }}
+    </h2>
     <p class="text-xs mb-4" style="color: var(--text-muted)">
-      Una cuenta de <strong>tenant_admin</strong> será creada automáticamente con las credenciales
-      de abajo.
+      {{ 'tenants.form.description' | translate }}
     </p>
 
     <form [formGroup]="form" (ngSubmit)="create()" class="space-y-5">
@@ -37,12 +38,12 @@
           class="text-xs uppercase tracking-wider mb-3 font-medium"
           style="color: var(--text-muted)"
         >
-          Tenant
+          {{ 'tenants.form.tenantInfo' | translate }}
         </p>
         <div class="grid grid-cols-2 gap-4">
           <div class="space-y-1">
             <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
-              >Nombre</label
+              >{{ 'tenants.form.name' | translate }}</label
             >
             <input
               formControlName="name"
@@ -58,7 +59,7 @@
           </div>
           <div class="space-y-1">
             <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
-              >Slug</label
+              >{{ 'tenants.form.slug' | translate }}</label
             >
             <input
               formControlName="slug"
@@ -74,7 +75,7 @@
           </div>
           <div class="space-y-1 col-span-2">
             <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
-              >Correo electrónico de facturación</label
+              >{{ 'tenants.form.billingEmail' | translate }}</label
             >
             <input
               formControlName="email"
@@ -98,12 +99,12 @@
           class="text-xs uppercase tracking-wider mb-3 font-medium"
           style="color: var(--text-muted)"
         >
-          Cuenta de administrador
+          {{ 'tenants.form.adminInfo' | translate }}
         </p>
         <div class="grid grid-cols-2 gap-4">
           <div class="space-y-1">
             <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
-              >Nombre</label
+              >{{ 'tenants.form.name' | translate }}</label
             >
             <input
               formControlName="name"
@@ -119,7 +120,7 @@
           </div>
           <div class="space-y-1">
             <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
-              >Correo electrónico</label
+              >{{ 'tenants.form.email' | translate }}</label
             >
             <input
               formControlName="email"
@@ -136,9 +137,9 @@
           </div>
           <div class="space-y-1 col-span-2">
             <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)">
-              Contraseña temporal
+              {{ 'tenants.form.temporaryPassword' | translate }}
               <span class="normal-case ml-1" style="color: var(--text-muted)"
-                >(mín. 8 caracteres)</span
+                >{{ 'tenants.form.passwordMinLength' | translate }}</span
               >
             </label>
             <div class="flex gap-2">
@@ -164,7 +165,7 @@
                   background-color: var(--bg-elevated);
                 "
               >
-                Generar
+                {{ 'tenants.form.generatePassword' | translate }}
               </button>
             </div>
           </div>
@@ -180,7 +181,7 @@
           border: 1px solid var(--danger-fg);
         "
       >
-        {{ formError() }}
+        {{ formError() | translate }}
       </p>
       }
 
@@ -191,7 +192,7 @@
           class="text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="color: var(--text-secondary)"
         >
-          Cancelar
+          {{ 'tenants.form.cancel' | translate }}
         </button>
         <button
           type="submit"
@@ -199,7 +200,8 @@
           class="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           style="background-color: var(--accent); color: var(--accent-fg)"
         >
-          {{ saving() ? "Creando..." : "Crear tenant" }}
+          {{ saving() ? ('tenants.form.creating' | translate) : ('tenants.form.create' | translate)
+          }}
         </button>
       </div>
     </form>
@@ -218,7 +220,7 @@
   <!-- Empty -->
   @if (!loading() && tenants().length === 0) {
   <div class="text-center py-16">
-    <p class="text-sm" style="color: var(--text-muted)">No hay tenants aún.</p>
+    <p class="text-sm" style="color: var(--text-muted)">{{ 'tenants.empty' | translate }}</p>
   </div>
   }
 
@@ -332,36 +334,41 @@
       style="background-color: var(--bg-surface); border-color: var(--border)"
     >
       <h3 class="text-sm font-medium mb-1" style="color: var(--text-primary)">
-        Tenant creado. Guarda estas credenciales
+        {{ 'tenants.credentials.title' | translate }}
       </h3>
       <p class="text-xs mb-4" style="color: var(--text-muted)">
-        La contraseña de administrador sólo se mostrará una vez. Cópiala ahora y compártela de forma
-        segura con el cliente.
+        {{ 'tenants.credentials.description' | translate }}
       </p>
 
       <div class="space-y-3 mb-5">
         <div class="rounded-lg px-3 py-2.5" style="background-color: var(--bg-elevated)">
-          <p class="text-xs mb-1" style="color: var(--text-muted)">Tenant</p>
+          <p class="text-xs mb-1" style="color: var(--text-muted)">
+            {{ 'tenants.credentials.tenant' | translate }}
+          </p>
           <p class="text-sm font-medium" style="color: var(--text-primary)">
             {{ newCredentials()!.tenantName }}
           </p>
         </div>
         <div class="rounded-lg px-3 py-2.5" style="background-color: var(--bg-elevated)">
-          <p class="text-xs mb-1" style="color: var(--text-muted)">Nombre de administrador</p>
+          <p class="text-xs mb-1" style="color: var(--text-muted)">
+            {{ 'tenants.credentials.adminName' | translate }}
+          </p>
           <p class="text-sm" style="color: var(--text-primary)">
             {{ newCredentials()!.adminName }}
           </p>
         </div>
         <div class="rounded-lg px-3 py-2.5" style="background-color: var(--bg-elevated)">
           <p class="text-xs mb-1" style="color: var(--text-muted)">
-            Correo electrónico de administrador
+            {{ 'tenants.credentials.adminEmail' | translate }}
           </p>
           <p class="text-sm font-mono" style="color: var(--text-primary)">
             {{ newCredentials()!.adminEmail }}
           </p>
         </div>
         <div class="rounded-lg px-3 py-2.5" style="background-color: var(--mono-bg)">
-          <p class="text-xs mb-1" style="color: var(--text-muted)">Contraseña temporal</p>
+          <p class="text-xs mb-1" style="color: var(--text-muted)">
+            {{ 'tenants.credentials.temporaryPassword' | translate }}
+          </p>
           <p class="text-sm font-mono font-semibold" style="color: var(--success-fg)">
             {{ newCredentials()!.adminPassword }}
           </p>
@@ -374,7 +381,7 @@
           class="text-sm font-medium px-4 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="background-color: var(--accent); color: var(--accent-fg)"
         >
-          He guardado las credenciales
+          {{ 'tenants.credentials.saved' | translate }}
         </button>
       </div>
     </div>
@@ -391,13 +398,11 @@
       class="border rounded-xl p-6 max-w-sm w-full"
       style="background-color: var(--bg-surface); border-color: var(--border)"
     >
-      <h3 class="text-sm font-medium mb-2" style="color: var(--text-primary)">Eliminar tenant</h3>
+      <h3 class="text-sm font-medium mb-2" style="color: var(--text-primary)">
+        {{ 'tenants.delete.title' | translate }}
+      </h3>
       <p class="text-sm mb-5" style="color: var(--text-secondary)">
-        Esto eliminará permanentemente
-        <span class="font-medium" style="color: var(--text-primary)"
-          >{{ deletingTenant()!.name }}</span
-        >
-        y todos sus datos. Esto no se puede deshacer.
+        {{ 'tenants.delete.description' | translate:{name: deletingTenant()!.name} }}
       </p>
       <div class="flex justify-end gap-2">
         <button
@@ -405,14 +410,14 @@
           class="text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="color: var(--text-secondary)"
         >
-          Cancelar
+          {{ 'tenants.delete.cancel' | translate }}
         </button>
         <button
           (click)="deleteTenant()"
           class="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="background-color: var(--danger); color: #fff"
         >
-          Eliminar permanentemente
+          {{ 'tenants.delete.confirm' | translate }}
         </button>
       </div>
     </div>

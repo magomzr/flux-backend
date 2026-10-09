@@ -2,9 +2,11 @@
   <!-- Header -->
   <div class="flex items-center justify-between mb-6">
     <div>
-      <h1 class="text-lg font-semibold" style="color: var(--text-primary)">Proyectos</h1>
+      <h1 class="text-lg font-semibold" style="color: var(--text-primary)">
+        {{ 'projects.title' | translate }}
+      </h1>
       <p class="text-sm mt-0.5" style="color: var(--text-muted)">
-        {{ projects().length }} en total
+        {{ 'projects.counter' | translate:{number: projects().length} }}
       </p>
     </div>
     <button
@@ -12,7 +14,7 @@
       class="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
       style="background-color: var(--accent); color: var(--accent-fg)"
     >
-      + Nuevo proyecto
+      + {{ 'projects.new' | translate }}
     </button>
   </div>
 
@@ -22,15 +24,17 @@
     class="border rounded-xl p-5 mb-6"
     style="background-color: var(--bg-surface); border-color: var(--border)"
   >
-    <h2 class="text-sm font-medium mb-4" style="color: var(--text-primary)">Nuevo proyecto</h2>
+    <h2 class="text-sm font-medium mb-4" style="color: var(--text-primary)">
+      {{ 'projects.formTitle' | translate }}
+    </h2>
     <form [formGroup]="form" (ngSubmit)="create()" class="grid grid-cols-2 gap-4">
       <div class="space-y-1">
         <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
-          >Nombre</label
+          >{{ 'projects.name' | translate }}</label
         >
         <input
           formControlName="name"
-          placeholder="App de escritorio"
+          [placeholder]="'projects.namePlaceholder' | translate"
           class="w-full rounded-lg px-3 py-2 text-sm border focus:outline-none focus:ring-2 focus:border-transparent"
           style="
             background-color: var(--input-bg);
@@ -43,7 +47,7 @@
 
       <div class="space-y-1">
         <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
-          >Slug</label
+          >{{ 'projects.slug' | translate }}</label
         >
         <input
           formControlName="slug"
@@ -60,12 +64,14 @@
 
       <div class="space-y-1 col-span-2">
         <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
-          >Descripción
-          <span class="normal-case" style="color: var(--text-muted)">(opcional)</span></label
+          >{{ 'projects.description' | translate }}
+          <span class="normal-case" style="color: var(--text-muted)"
+            >{{ 'projects.optional' | translate }}</span
+          ></label
         >
         <input
           formControlName="description"
-          placeholder="¿De qué trata el proyecto?"
+          [placeholder]="'projects.descriptionPlaceholder' | translate"
           class="w-full rounded-lg px-3 py-2 text-sm border focus:outline-none focus:ring-2 focus:border-transparent"
           style="
             background-color: var(--input-bg);
@@ -85,7 +91,7 @@
           border: 1px solid var(--danger-fg);
         "
       >
-        {{ formError() }}
+        {{ formError() | translate }}
       </p>
       }
 
@@ -96,7 +102,7 @@
           class="text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="color: var(--text-secondary)"
         >
-          Cancelar
+          {{ 'projects.cancel' | translate }}
         </button>
         <button
           type="submit"
@@ -104,7 +110,7 @@
           class="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           style="background-color: var(--accent); color: var(--accent-fg)"
         >
-          {{ saving() ? "Creando..." : "Crear proyecto" }}
+          {{ saving() ? ('projects.creating' | translate) : ('projects.create' | translate) }}
         </button>
       </div>
     </form>
@@ -123,7 +129,7 @@
   <!-- Empty -->
   @if (!loading() && projects().length === 0) {
   <div class="text-center py-16">
-    <p class="text-sm" style="color: var(--text-muted)">No hay proyectos aún. Crea el primero.</p>
+    <p class="text-sm" style="color: var(--text-muted)">{{ 'projects.empty' | translate }}</p>
   </div>
   }
 
@@ -147,7 +153,7 @@
         <span
           class="text-xs px-2 py-0.5 rounded-full"
           style="color: var(--text-muted); background-color: var(--bg-elevated)"
-          >Inactive</span
+          >{{ 'projects.inactive' | translate }}</span
         >
         }
       </div>
@@ -176,13 +182,11 @@
       class="border rounded-xl p-6 max-w-sm w-full"
       style="background-color: var(--bg-surface); border-color: var(--border)"
     >
-      <h3 class="text-sm font-medium mb-2" style="color: var(--text-primary)">Eliminar proyecto</h3>
+      <h3 class="text-sm font-medium mb-2" style="color: var(--text-primary)">
+        {{ 'projects.delete.title' | translate }}
+      </h3>
       <p class="text-sm mb-5" style="color: var(--text-secondary)">
-        Esto eliminará permanentemente
-        <span class="font-medium" style="color: var(--text-primary)"
-          >{{ deletingProject()!.name }}</span
-        >
-        y todas sus flags y ambientes. No se puede deshacer.
+        {{ 'projects.delete.description' | translate:{name: deletingProject()!.name} }}
       </p>
       <div class="flex justify-end gap-2">
         <button
@@ -190,14 +194,14 @@
           class="text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="color: var(--text-secondary)"
         >
-          Cancelar
+          {{ 'projects.delete.cancel' | translate }}
         </button>
         <button
           (click)="deleteProject()"
           class="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="background-color: var(--danger); color: #fff"
         >
-          Eliminar permanentemente
+          {{ 'projects.delete.confirm' | translate }}
         </button>
       </div>
     </div>

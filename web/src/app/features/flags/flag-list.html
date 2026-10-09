@@ -2,8 +2,12 @@
   <!-- Header -->
   <div class="flex items-center justify-between mb-6">
     <div>
-      <h2 class="text-base font-semibold" style="color: var(--text-primary)">Flags</h2>
-      <p class="text-sm mt-0.5" style="color: var(--text-muted)">{{ rows().length }} flags</p>
+      <h2 class="text-base font-semibold" style="color: var(--text-primary)">
+        {{ 'flags.title' | translate }}
+      </h2>
+      <p class="text-sm mt-0.5" style="color: var(--text-muted)">
+        {{ 'flags.counter' | translate:{number: rows().length} }}
+      </p>
     </div>
     <button
       (click)="showForm.set(true)"
@@ -12,11 +16,11 @@
       style="background-color: var(--accent); color: var(--accent-fg)"
       [title]="
             environments().length === 0
-              ? 'Create at least one environment first'
-              : 'Create a new flag'
+              ? ('flags.createDisabled' | translate)
+              : ('flags.createTitle' | translate)
           "
     >
-      + Nueva flag
+      + {{ 'flags.new' | translate }}
     </button>
   </div>
 
@@ -26,10 +30,14 @@
     class="border rounded-xl p-5 mb-6"
     style="background-color: var(--bg-surface); border-color: var(--border)"
   >
-    <h3 class="text-sm font-medium mb-4" style="color: var(--text-primary)">Nueva flag</h3>
+    <h3 class="text-sm font-medium mb-4" style="color: var(--text-primary)">
+      {{ 'flags.formTitle' | translate }}
+    </h3>
     <form [formGroup]="form" (ngSubmit)="create()" class="grid grid-cols-2 gap-4">
       <div class="space-y-1">
-        <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)">Key</label>
+        <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
+          >{{ 'flags.key' | translate }}</label
+        >
         <input
           formControlName="key"
           placeholder="new_checkout_flow"
@@ -41,12 +49,12 @@
             --tw-ring-color: var(--input-focus);
           "
         />
-        <p class="text-xs" style="color: var(--text-muted)">minúsculas, sólo guión bajo</p>
+        <p class="text-xs" style="color: var(--text-muted)">{{ 'flags.keyHelp' | translate }}</p>
       </div>
 
       <div class="space-y-1">
         <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
-          >Nombre</label
+          >{{ 'flags.name' | translate }}</label
         >
         <input
           formControlName="name"
@@ -63,7 +71,7 @@
 
       <div class="space-y-1">
         <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
-          >Tipo</label
+          >{{ 'flags.type' | translate }}</label
         >
         <select
           formControlName="type"
@@ -84,12 +92,14 @@
 
       <div class="space-y-1">
         <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)">
-          Descripción
-          <span class="normal-case" style="color: var(--text-muted)">(opcional)</span>
+          {{ 'flags.description' | translate }}
+          <span class="normal-case" style="color: var(--text-muted)"
+            >{{ 'flags.optional' | translate }}</span
+          >
         </label>
         <input
           formControlName="description"
-          placeholder="¿Qué controla esta flag?"
+          [placeholder]="'flags.descriptionPlaceholder' | translate"
           class="w-full rounded-lg px-3 py-2 text-sm border focus:outline-none focus:ring-2 focus:border-transparent"
           style="
             background-color: var(--input-bg);
@@ -109,7 +119,7 @@
           border: 1px solid var(--danger-fg);
         "
       >
-        {{ formError() }}
+        {{ formError() | translate }}
       </p>
       }
 
@@ -120,7 +130,7 @@
           class="text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="color: var(--text-secondary)"
         >
-          Cancelar
+          {{ 'flags.cancel' | translate }}
         </button>
         <button
           type="submit"
@@ -128,7 +138,7 @@
           class="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           style="background-color: var(--accent); color: var(--accent-fg)"
         >
-          {{ saving() ? "Creando..." : "Crear flag" }}
+          {{ saving() ? ('flags.creating' | translate) : ('flags.create' | translate) }}
         </button>
       </div>
     </form>
@@ -150,9 +160,9 @@
     class="text-center py-12 border border-dashed rounded-xl"
     style="border-color: var(--border)"
   >
-    <p class="text-sm" style="color: var(--text-muted)">No hay ambientes aún.</p>
+    <p class="text-sm" style="color: var(--text-muted)">{{ 'flags.noEnvironments' | translate }}</p>
     <p class="text-xs mt-1" style="color: var(--text-muted)">
-      Ve a la pestaña <strong>Ambientes</strong> para crear uno.
+      {{ 'flags.goToEnvironments' | translate }}
     </p>
   </div>
   }
@@ -163,8 +173,8 @@
     class="text-center py-12 border border-dashed rounded-xl"
     style="border-color: var(--border)"
   >
-    <p class="text-sm" style="color: var(--text-muted)">No hay flags aún.</p>
-    <p class="text-xs mt-1" style="color: var(--text-muted)">Crea tu primera flag para empezar.</p>
+    <p class="text-sm" style="color: var(--text-muted)">{{ 'flags.empty' | translate }}</p>
+    <p class="text-xs mt-1" style="color: var(--text-muted)">{{ 'flags.emptyHint' | translate }}</p>
   </div>
   }
 
@@ -178,13 +188,13 @@
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium"
             style="color: var(--text-muted); min-width: 200px"
           >
-            Flag
+            {{ 'flags.title' | translate }}
           </th>
           <th
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium"
             style="color: var(--text-muted)"
           >
-            Tipo
+            {{ 'flags.type' | translate }}
           </th>
           @for (env of environments(); track env.id) {
           <th
@@ -244,7 +254,7 @@
                                 fv.enabled ? 'var(--accent)' : 'var(--bg-elevated)'
                               "
                 [title]="
-                                fv.enabled ? 'Disable in ' + env.name : 'Enable in ' + env.name
+                                (fv.enabled ? 'flags.disableIn' : 'flags.enableIn') | translate:{environment: env.name}
                               "
               >
                 <span
@@ -254,15 +264,17 @@
                 ></span>
               </button>
               @if (fv.publishedAt) {
-              <p class="text-xs" style="color: var(--text-muted)">publicada</p>
+              <p class="text-xs" style="color: var(--text-muted)">
+                {{ 'flags.published' | translate }}
+              </p>
               } @else {
               <button
                 (click)="publishFlag(row, env.id, fv)"
                 class="text-xs cursor-pointer transition-colors"
                 style="color: var(--warning-fg)"
-                title="Publish to make it visible to the SDK"
+                [title]="'flags.publishToSdk' | translate"
               >
-                draft · publicar
+                {{ 'flags.draftPublish' | translate }}
               </button>
               }
             </div>
@@ -278,7 +290,7 @@
                 [style.background-color]="
                                 fv.enabled ? 'var(--accent)' : 'var(--bg-elevated)'
                               "
-                [title]="fv.enabled ? 'Disable' : 'Enable'"
+                [title]="(fv.enabled ? 'flags.disable' : 'flags.enable') | translate"
               >
                 <span
                   class="inline-block h-3.5 w-3.5 rounded-full transition-transform"
@@ -323,20 +335,22 @@
                 (click)="startEdit(row.flag.id, env.id, fv.value ?? '')"
                 class="text-xs font-mono px-1.5 py-0.5 rounded transition-colors cursor-pointer max-w-28 truncate"
                 style="color: var(--text-secondary); background-color: var(--bg-elevated)"
-                [title]="fv.value ?? 'click to set value'"
+                [title]="fv.value ?? ('flags.clickToSetValue' | translate)"
               >
                 {{ fv.value ? fv.value.length > 12 ? fv.value.slice(0, 12) + "…" : fv.value : "—" }}
               </button>
               } @if (fv.publishedAt) {
-              <p class="text-xs" style="color: var(--text-muted)">publicada</p>
+              <p class="text-xs" style="color: var(--text-muted)">
+                {{ 'flags.published' | translate }}
+              </p>
               } @else {
               <button
                 (click)="publishFlag(row, env.id, fv)"
                 class="text-xs cursor-pointer transition-colors"
                 style="color: var(--warning-fg)"
-                title="Publish to make it live"
+                [title]="'flags.publishLive' | translate"
               >
-                draft · publicar
+                {{ 'flags.draftPublish' | translate }}
               </button>
               }
             </div>
@@ -355,9 +369,9 @@
                 (click)="publishAllDrafts(row)"
                 class="text-xs transition-colors cursor-pointer"
                 style="color: var(--warning-fg)"
-                title="Publish all draft environments for this flag"
+                [title]="'flags.publishAllTitle' | translate"
               >
-                Publicar todo
+                {{ 'flags.publishAll' | translate }}
               </button>
               }
               <button
@@ -365,7 +379,7 @@
                 class="transition-colors cursor-pointer text-xs"
                 style="color: var(--danger-fg)"
               >
-                Eliminar
+                {{ 'flags.delete.confirm' | translate }}
               </button>
             </div>
           </td>
@@ -386,13 +400,11 @@
       class="border rounded-xl p-6 max-w-sm w-full"
       style="background-color: var(--bg-surface); border-color: var(--border)"
     >
-      <h3 class="text-sm font-medium mb-2" style="color: var(--text-primary)">Eliminar flag</h3>
+      <h3 class="text-sm font-medium mb-2" style="color: var(--text-primary)">
+        {{ 'flags.delete.title' | translate }}
+      </h3>
       <p class="text-sm mb-5" style="color: var(--text-secondary)">
-        Esto eliminará permanentemente
-        <span class="font-mono text-xs" style="color: var(--text-primary)"
-          >{{ deletingFlag()!.key }}</span
-        >
-        en todos los ambientes.
+        {{ 'flags.delete.description' | translate:{key: deletingFlag()!.key} }}
       </p>
       <div class="flex justify-end gap-2">
         <button
@@ -400,14 +412,14 @@
           class="text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="color: var(--text-secondary)"
         >
-          Cancelar
+          {{ 'flags.delete.cancel' | translate }}
         </button>
         <button
           (click)="deleteFlag()"
           class="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="background-color: var(--danger); color: #fff"
         >
-          Eliminar permanentemente
+          {{ 'flags.delete.confirm' | translate }}
         </button>
       </div>
     </div>

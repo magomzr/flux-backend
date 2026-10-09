@@ -4,6 +4,7 @@ import { FlagsService } from "../../core/api/flags.service";
 import { EnvironmentsService } from "../../core/api/environments.service";
 import { AuthService } from "../../core/auth/auth.service";
 import type { Flag, FlagValue, Environment } from "../../core/models/api.models";
+import { TranslatePipe } from "@ngx-translate/core";
 
 interface FlagRow {
   flag: Flag;
@@ -19,7 +20,7 @@ interface EditingCell {
 
 @Component({
   selector: "app-flag-list",
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: "flag-list.html",
 })
 export class FlagList implements OnInit {
@@ -285,7 +286,7 @@ export class FlagList implements OnInit {
         },
         error: (err) => {
           this.formError.set(
-            err.status === 409 ? "Esta flag ya existe en este proyecto." : "Algo salió mal.",
+            err.status === 409 ? "flags.errors.alreadyExists" : "flags.errors.general",
           );
           this.saving.set(false);
         },

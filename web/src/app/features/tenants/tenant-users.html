@@ -6,20 +6,22 @@
         routerLink="/tenants"
         class="transition-colors cursor-pointer hover:underline"
         style="color: var(--text-muted)"
-        >Tenants</a
+        >{{ 'tenantUsers.breadcrumb' | translate }}</a
       >
       <span>/</span>
       <span style="color: var(--text-primary)">{{ tenant()?.name ?? tenantId() }}</span>
       <span>/</span>
-      <span style="color: var(--text-primary)">Usuarios</span>
+      <span style="color: var(--text-primary)">{{ 'tenantUsers.title' | translate }}</span>
     </div>
     <div class="flex items-center justify-between">
       <div>
         <h1 class="text-lg font-semibold" style="color: var(--text-primary)">
-          {{ tenant()?.name ?? "Tenant" }} — Usuarios
+          {{ tenant()?.name ?? ('tenantUsers.tenantFallback' | translate) }} — {{
+          'tenantUsers.title' | translate }}
         </h1>
         <p class="text-sm mt-0.5" style="color: var(--text-muted)">
-          {{ users().length }} miembros · {{ tenant()?.email }}
+          {{ 'tenantUsers.counter' | translate:{number: users().length, email: tenant()?.email ??
+          ''} }}
         </p>
       </div>
     </div>
@@ -40,7 +42,7 @@
     class="text-center py-16 border border-dashed rounded-xl"
     style="border-color: var(--border)"
   >
-    <p class="text-sm" style="color: var(--text-muted)">No users in this tenant.</p>
+    <p class="text-sm" style="color: var(--text-muted)">{{ 'tenantUsers.empty' | translate }}</p>
   </div>
   }
 
@@ -54,25 +56,25 @@
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium"
             style="color: var(--text-muted)"
           >
-            Member
+            {{ 'tenantUsers.columns.member' | translate }}
           </th>
           <th
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium"
             style="color: var(--text-muted)"
           >
-            Role
+            {{ 'tenantUsers.columns.role' | translate }}
           </th>
           <th
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium hidden md:table-cell"
             style="color: var(--text-muted)"
           >
-            Last login
+            {{ 'tenantUsers.columns.lastLogin' | translate }}
           </th>
           <th
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium"
             style="color: var(--text-muted)"
           >
-            Status
+            {{ 'tenantUsers.columns.status' | translate }}
           </th>
           <th class="px-4 py-3"></th>
         </tr>
@@ -93,13 +95,14 @@
               class="text-xs px-2 py-0.5 rounded-full font-medium"
               [style]="roleBadge(user.role)"
             >
-              {{ roleLabel(user.role) }}
+              {{ roleLabel(user.role) | translate }}
             </span>
           </td>
 
           <td class="px-4 py-3 hidden md:table-cell">
             <p class="text-xs" style="color: var(--text-muted)">
-              {{ user.lastLoginAt ? (user.lastLoginAt | date: "MMM d, y") : "Never" }}
+              {{ user.lastLoginAt ? (user.lastLoginAt | date: "MMM d, y") : ('tenantUsers.never' |
+              translate) }}
             </p>
           </td>
 
@@ -110,7 +113,7 @@
                 class="w-1.5 h-1.5 rounded-full"
                 style="background-color: var(--success-fg)"
               ></span>
-              Active
+              {{ 'tenantUsers.status.active' | translate }}
             </span>
             } @else {
             <span class="inline-flex items-center gap-1.5 text-xs" style="color: var(--text-muted)">
@@ -118,7 +121,7 @@
                 class="w-1.5 h-1.5 rounded-full"
                 style="background-color: var(--text-muted)"
               ></span>
-              Inactive
+              {{ 'tenantUsers.status.inactive' | translate }}
             </span>
             }
           </td>
@@ -130,14 +133,15 @@
                 class="text-xs transition-colors cursor-pointer"
                 style="color: var(--text-muted)"
               >
-                Reset password
+                {{ 'tenantUsers.actions.resetPassword' | translate }}
               </button>
               <button
                 (click)="toggleActive(user)"
                 class="text-xs transition-colors cursor-pointer"
                 [style.color]="user.isActive ? 'var(--danger-fg)' : 'var(--accent-text)'"
               >
-                {{ user.isActive ? "Deactivate" : "Activate" }}
+                {{ user.isActive ? ('tenantUsers.actions.deactivate' | translate) :
+                ('tenantUsers.actions.activate' | translate) }}
               </button>
             </div>
           </td>
@@ -158,14 +162,12 @@
       class="border rounded-xl p-6 max-w-sm w-full"
       style="background-color: var(--bg-surface); border-color: var(--border)"
     >
-      <h3 class="text-sm font-medium mb-1" style="color: var(--text-primary)">Reset password</h3>
+      <h3 class="text-sm font-medium mb-1" style="color: var(--text-primary)">
+        {{ 'tenantUsers.reset.title' | translate }}
+      </h3>
       <p class="text-xs mb-4" style="color: var(--text-muted)">
-        Set a new temporary password for
-        <span class="font-medium" style="color: var(--text-primary)"
-          >{{ resettingUser()!.name }}</span
-        >
-        in
-        <span class="font-medium" style="color: var(--text-primary)">{{ tenant()?.name }}</span>.
+        {{ 'tenantUsers.reset.description' | translate:{user: resettingUser()!.name, tenant:
+        tenant()?.name ?? ''} }}
       </p>
 
       <div class="flex gap-2 mb-2">
@@ -173,7 +175,7 @@
           [value]="resetPassword()"
           (input)="resetPassword.set($any($event.target).value)"
           type="text"
-          placeholder="New password"
+          [placeholder]="'tenantUsers.reset.placeholder' | translate"
           class="flex-1 rounded-lg px-3 py-2 text-sm border font-mono focus:outline-none focus:ring-2 focus:border-transparent"
           style="
             background-color: var(--input-bg);
@@ -192,12 +194,14 @@
             background-color: var(--bg-elevated);
           "
         >
-          Generate
+          {{ 'tenantUsers.reset.generate' | translate }}
         </button>
       </div>
 
       @if (resetPassword().length > 0 && resetPassword().length < 8) {
-      <p class="text-xs mb-3" style="color: var(--warning-fg)">Minimum 8 characters</p>
+      <p class="text-xs mb-3" style="color: var(--warning-fg)">
+        {{ 'tenantUsers.reset.minimum' | translate }}
+      </p>
       }
 
       <div class="flex justify-end gap-2 mt-4">
@@ -206,7 +210,7 @@
           class="text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="color: var(--text-secondary)"
         >
-          Cancel
+          {{ 'tenantUsers.reset.cancel' | translate }}
         </button>
         <button
           (click)="confirmReset()"
@@ -214,7 +218,8 @@
           class="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           style="background-color: var(--accent); color: var(--accent-fg)"
         >
-          {{ resetting() ? "Saving..." : "Set password" }}
+          {{ resetting() ? ('tenantUsers.reset.saving' | translate) : ('tenantUsers.reset.confirm' |
+          translate) }}
         </button>
       </div>
     </div>

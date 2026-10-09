@@ -3,10 +3,11 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from "@angular/router";
 import { ProjectsService } from "../../core/api/projects.service";
 import { AuthService } from "../../core/auth/auth.service";
 import type { Project } from "../../core/models/api.models";
+import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
   selector: "app-project-detail",
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe],
   templateUrl: "project-detail.html",
 })
 export class ProjectDetail implements OnInit {

@@ -1,15 +1,16 @@
 import { Component, inject, signal, input, OnInit } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { DatePipe } from "@angular/common";
+import { TranslatePipe } from "@ngx-translate/core";
 import { UsersService, TenantUser } from "../../core/api/users.service";
 import { TenantsService } from "../../core/api/tenants.service";
 import type { Tenant } from "../../core/models/api.models";
 
 const ROLES = [
-  { value: "tenant_admin", label: "Admin" },
-  { value: "developer", label: "Developer" },
-  { value: "editor", label: "Editor" },
-  { value: "viewer", label: "Viewer" },
+  { value: "tenant_admin", label: "users.roles.admin" },
+  { value: "developer", label: "users.roles.developer" },
+  { value: "editor", label: "users.roles.editor" },
+  { value: "viewer", label: "users.roles.viewer" },
 ];
 
 const ROLE_BADGE: Record<string, string> = {
@@ -37,7 +38,7 @@ function generatePassword(): string {
 
 @Component({
   selector: "app-tenant-users",
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, TranslatePipe],
   templateUrl: "tenant-users.html",
 })
 export class TenantUsers implements OnInit {

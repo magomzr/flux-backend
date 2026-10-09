@@ -7,7 +7,7 @@
         routerLink="/projects"
         class="hover:text-white transition-colors cursor-pointer"
         style="color: var(--text-muted)"
-        >Proyectos</a
+        >{{ 'projects.title' | translate }}</a
       >
       <span>/</span>
       <span style="color: var(--text-primary)">{{ project()!.name }}</span>
@@ -27,7 +27,7 @@
       class="text-sm px-3 pb-3 -mb-px transition-colors hover:text-zinc-200"
       style="color: var(--text-secondary)"
     >
-      Ambientes
+      {{ 'projects.tabs.environments' | translate }}
     </a>
     <a
       [routerLink]="['flags']"
@@ -35,7 +35,7 @@
       class="text-sm px-3 pb-3 -mb-px transition-colors hover:text-zinc-200"
       style="color: var(--text-secondary)"
     >
-      Flags
+      {{ 'projects.tabs.flags' | translate }}
     </a>
     <a
       [routerLink]="['sdk-keys']"
@@ -43,7 +43,7 @@
       class="text-sm px-3 pb-3 -mb-px transition-colors hover:text-zinc-200"
       style="color: var(--text-secondary)"
     >
-      SDK Keys
+      {{ 'projects.tabs.sdkKeys' | translate }}
     </a>
   </nav>
 

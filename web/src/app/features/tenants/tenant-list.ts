@@ -102,7 +102,9 @@ export class TenantList implements OnInit {
         this.saving.set(false);
       },
       error: (err) => {
-        this.formError.set(err.status === 409 ? "Slug already taken." : "Something went wrong.");
+        this.formError.set(
+          err.status === 409 ? "tenants.errors.slugTaken" : "tenants.errors.general",
+        );
         this.saving.set(false);
       },
     });

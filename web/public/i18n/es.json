@@ -54,6 +54,210 @@
     "status": {
       "active": "Activo",
       "inactive": "Inactivo"
+    },
+    "form": {
+      "title": "Nuevo tenant",
+      "description": "Se creará automáticamente una cuenta tenant_admin con las credenciales de abajo.",
+      "tenantInfo": "Datos del tenant",
+      "name": "Nombre",
+      "slug": "Slug",
+      "billingEmail": "Correo electrónico de facturación",
+      "adminInfo": "Cuenta de administrador",
+      "email": "Correo electrónico",
+      "temporaryPassword": "Contraseña temporal",
+      "passwordMinLength": "(mín. 8 caracteres)",
+      "generatePassword": "Generar",
+      "cancel": "Cancelar",
+      "creating": "Creando...",
+      "create": "Crear tenant"
+    },
+    "empty": "Aún no hay tenants.",
+    "credentials": {
+      "title": "Tenant creado. Guarda estas credenciales",
+      "description": "La contraseña del administrador sólo se mostrará una vez. Cópiala ahora y compártela de forma segura con el cliente.",
+      "tenant": "Tenant",
+      "adminName": "Nombre del administrador",
+      "adminEmail": "Correo electrónico del administrador",
+      "temporaryPassword": "Contraseña temporal",
+      "saved": "He guardado las credenciales"
+    },
+    "delete": {
+      "title": "Eliminar tenant",
+      "description": "Se eliminarán permanentemente {{name}} y todos sus datos. Esta acción no se puede deshacer.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar permanentemente"
+    },
+    "errors": {
+      "slugTaken": "Este slug ya está en uso.",
+      "general": "Algo salió mal."
+    }
+  },
+  "tenantUsers": {
+    "breadcrumb": "Tenants",
+    "title": "Usuarios",
+    "tenantFallback": "Tenant",
+    "counter": "{{number}} miembros · {{email}}",
+    "empty": "No hay usuarios en este tenant.",
+    "columns": {
+      "member": "Miembro",
+      "role": "Rol",
+      "lastLogin": "Último ingreso",
+      "status": "Estado"
+    },
+    "never": "Nunca",
+    "status": {
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "actions": {
+      "resetPassword": "Restablecer contraseña",
+      "deactivate": "Desactivar",
+      "activate": "Activar"
+    },
+    "reset": {
+      "title": "Restablecer contraseña",
+      "description": "Establece una nueva contraseña temporal para {{user}} en {{tenant}}.",
+      "placeholder": "Nueva contraseña",
+      "generate": "Generar",
+      "minimum": "Mínimo 8 caracteres",
+      "cancel": "Cancelar",
+      "saving": "Guardando...",
+      "confirm": "Establecer contraseña"
+    }
+  },
+  "users": {
+    "title": "Equipo",
+    "counter": "{{number}} miembros",
+    "add": "Agregar miembro",
+    "new": "Nuevo miembro",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "role": "Rol",
+    "roles": {
+      "admin": "Admin",
+      "developer": "Desarrollador",
+      "editor": "Editor",
+      "viewer": "Lector"
+    },
+    "temporaryPassword": "Contraseña temporal",
+    "passwordPlaceholder": "Mín. 8 caracteres",
+    "generatePassword": "Generar",
+    "generatePasswordTitle": "Generar una contraseña segura",
+    "cancel": "Cancelar",
+    "creating": "Creando...",
+    "create": "Crear miembro",
+    "empty": "Aún no hay miembros en el equipo.",
+    "columns": {
+      "member": "Miembro",
+      "role": "Rol",
+      "lastLogin": "Último ingreso",
+      "status": "Estado"
+    },
+    "never": "Nunca",
+    "status": {
+      "active": "Activo",
+      "inactive": "Inactivo"
+    },
+    "actions": {
+      "resetPassword": "Restablecer contraseña",
+      "deactivate": "Desactivar",
+      "activate": "Activar",
+      "delete": "Eliminar"
+    },
+    "reset": {
+      "title": "Restablecer contraseña",
+      "description": "Establece una nueva contraseña temporal para {{name}}. Compártela de forma segura. Deberá cambiarla al iniciar sesión.",
+      "placeholder": "Nueva contraseña",
+      "generate": "Generar",
+      "minimum": "Mín. 8 caracteres",
+      "cancel": "Cancelar",
+      "saving": "Guardando...",
+      "confirm": "Establecer contraseña"
+    },
+    "delete": {
+      "title": "Eliminar miembro",
+      "description": "¿Quieres eliminar a {{name}} de este equipo? Perderá el acceso inmediatamente.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar"
+    },
+    "errors": {
+      "emailTaken": "Este correo electrónico ya está en uso.",
+      "general": "Algo salió mal."
+    }
+  },
+  "projects": {
+    "title": "Proyectos",
+    "counter": "{{number}} en total",
+    "new": "Nuevo proyecto",
+    "formTitle": "Nuevo proyecto",
+    "name": "Nombre",
+    "slug": "Slug",
+    "description": "Descripción",
+    "optional": "(opcional)",
+    "namePlaceholder": "Aplicación de escritorio",
+    "descriptionPlaceholder": "¿De qué trata el proyecto?",
+    "cancel": "Cancelar",
+    "creating": "Creando...",
+    "create": "Crear proyecto",
+    "empty": "Aún no hay proyectos. Crea el primero.",
+    "inactive": "Inactivo",
+    "delete": {
+      "title": "Eliminar proyecto",
+      "description": "Se eliminarán permanentemente {{name}} y todas sus flags y ambientes. Esta acción no se puede deshacer.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar permanentemente"
+    },
+    "errors": {
+      "slugTaken": "Este slug ya está en uso.",
+      "general": "Algo salió mal."
+    },
+    "tabs": {
+      "environments": "Ambientes",
+      "flags": "Flags",
+      "sdkKeys": "Claves del SDK"
+    }
+  },
+  "flags": {
+    "title": "Flags",
+    "counter": "{{number}} flags",
+    "new": "Nueva flag",
+    "createDisabled": "Crea al menos un ambiente primero",
+    "createTitle": "Crear una nueva flag",
+    "formTitle": "Nueva flag",
+    "key": "Key",
+    "keyHelp": "sólo minúsculas, números y guiones bajos",
+    "name": "Nombre",
+    "type": "Tipo",
+    "description": "Descripción",
+    "optional": "(opcional)",
+    "descriptionPlaceholder": "¿Qué controla esta flag?",
+    "cancel": "Cancelar",
+    "creating": "Creando...",
+    "create": "Crear flag",
+    "noEnvironments": "Aún no hay ambientes.",
+    "goToEnvironments": "Ve a la pestaña Ambientes para crear uno.",
+    "empty": "Aún no hay flags.",
+    "emptyHint": "Crea tu primera flag para empezar.",
+    "published": "publicada",
+    "draftPublish": "borrador · publicar",
+    "publishToSdk": "Publicar para que sea visible en el SDK",
+    "publishLive": "Publicar para activarla",
+    "publishAll": "Publicar todo",
+    "publishAllTitle": "Publicar todos los borradores de ambientes para esta flag",
+    "disable": "Desactivar",
+    "enable": "Activar",
+    "disableIn": "Desactivar en {{environment}}",
+    "enableIn": "Activar en {{environment}}",
+    "clickToSetValue": "Haz clic para establecer un valor",
+    "delete": {
+      "title": "Eliminar flag",
+      "description": "Se eliminará permanentemente {{key}} en todos los ambientes.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar permanentemente"
+    },
+    "errors": {
+      "alreadyExists": "Esta flag ya existe en este proyecto.",
+      "general": "Algo salió mal."
     }
   }
 }

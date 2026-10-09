@@ -54,6 +54,210 @@
     "status": {
       "active": "Active",
       "inactive": "Inactive"
+    },
+    "form": {
+      "title": "New tenant",
+      "description": "A tenant_admin account will be created automatically with the credentials below.",
+      "tenantInfo": "Tenant details",
+      "name": "Name",
+      "slug": "Slug",
+      "billingEmail": "Billing email",
+      "adminInfo": "Administrator account",
+      "email": "Email address",
+      "temporaryPassword": "Temporary password",
+      "passwordMinLength": "(min. 8 characters)",
+      "generatePassword": "Generate",
+      "cancel": "Cancel",
+      "creating": "Creating...",
+      "create": "Create tenant"
+    },
+    "empty": "No tenants yet.",
+    "credentials": {
+      "title": "Tenant created. Save these credentials",
+      "description": "The administrator password will only be shown once. Copy it now and share it securely with the customer.",
+      "tenant": "Tenant",
+      "adminName": "Administrator name",
+      "adminEmail": "Administrator email",
+      "temporaryPassword": "Temporary password",
+      "saved": "I have saved the credentials"
+    },
+    "delete": {
+      "title": "Delete tenant",
+      "description": "This will permanently delete {{name}} and all its data. This cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete permanently"
+    },
+    "errors": {
+      "slugTaken": "Slug already taken.",
+      "general": "Something went wrong."
+    }
+  },
+  "tenantUsers": {
+    "breadcrumb": "Tenants",
+    "title": "Users",
+    "tenantFallback": "Tenant",
+    "counter": "{{number}} members · {{email}}",
+    "empty": "No users in this tenant.",
+    "columns": {
+      "member": "Member",
+      "role": "Role",
+      "lastLogin": "Last login",
+      "status": "Status"
+    },
+    "never": "Never",
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "resetPassword": "Reset password",
+      "deactivate": "Deactivate",
+      "activate": "Activate"
+    },
+    "reset": {
+      "title": "Reset password",
+      "description": "Set a new temporary password for {{user}} in {{tenant}}.",
+      "placeholder": "New password",
+      "generate": "Generate",
+      "minimum": "Minimum 8 characters",
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "confirm": "Set password"
+    }
+  },
+  "users": {
+    "title": "Team",
+    "counter": "{{number}} members",
+    "add": "Add member",
+    "new": "New member",
+    "name": "Name",
+    "email": "Email address",
+    "role": "Role",
+    "roles": {
+      "admin": "Admin",
+      "developer": "Developer",
+      "editor": "Editor",
+      "viewer": "Viewer"
+    },
+    "temporaryPassword": "Temporary password",
+    "passwordPlaceholder": "Min. 8 characters",
+    "generatePassword": "Generate",
+    "generatePasswordTitle": "Generate a secure password",
+    "cancel": "Cancel",
+    "creating": "Creating...",
+    "create": "Create member",
+    "empty": "No team members yet.",
+    "columns": {
+      "member": "Member",
+      "role": "Role",
+      "lastLogin": "Last login",
+      "status": "Status"
+    },
+    "never": "Never",
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "resetPassword": "Reset password",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "delete": "Delete"
+    },
+    "reset": {
+      "title": "Reset password",
+      "description": "Set a new temporary password for {{name}}. Share it securely. It must be changed after signing in.",
+      "placeholder": "New password",
+      "generate": "Generate",
+      "minimum": "Min. 8 characters",
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "confirm": "Set password"
+    },
+    "delete": {
+      "title": "Delete member",
+      "description": "Are you sure you want to remove {{name}} from this team? They will lose access immediately.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "errors": {
+      "emailTaken": "Email already taken.",
+      "general": "Something went wrong."
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "counter": "{{number}} total",
+    "new": "New project",
+    "formTitle": "New project",
+    "name": "Name",
+    "slug": "Slug",
+    "description": "Description",
+    "optional": "(optional)",
+    "namePlaceholder": "Desktop app",
+    "descriptionPlaceholder": "What is this project about?",
+    "cancel": "Cancel",
+    "creating": "Creating...",
+    "create": "Create project",
+    "empty": "No projects yet. Create the first one.",
+    "inactive": "Inactive",
+    "delete": {
+      "title": "Delete project",
+      "description": "This will permanently delete {{name}} and all its flags and environments. This cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete permanently"
+    },
+    "errors": {
+      "slugTaken": "This slug is already in use.",
+      "general": "Something went wrong."
+    },
+    "tabs": {
+      "environments": "Environments",
+      "flags": "Flags",
+      "sdkKeys": "SDK Keys"
+    }
+  },
+  "flags": {
+    "title": "Flags",
+    "counter": "{{number}} flags",
+    "new": "New flag",
+    "createDisabled": "Create at least one environment first",
+    "createTitle": "Create a new flag",
+    "formTitle": "New flag",
+    "key": "Key",
+    "keyHelp": "lowercase letters, numbers, and underscores only",
+    "name": "Name",
+    "type": "Type",
+    "description": "Description",
+    "optional": "(optional)",
+    "descriptionPlaceholder": "What does this flag control?",
+    "cancel": "Cancel",
+    "creating": "Creating...",
+    "create": "Create flag",
+    "noEnvironments": "No environments yet.",
+    "goToEnvironments": "Go to the Environments tab to create one.",
+    "empty": "No flags yet.",
+    "emptyHint": "Create your first flag to get started.",
+    "published": "published",
+    "draftPublish": "draft · publish",
+    "publishToSdk": "Publish to make it visible to the SDK",
+    "publishLive": "Publish to make it live",
+    "publishAll": "Publish all",
+    "publishAllTitle": "Publish all draft environments for this flag",
+    "disable": "Disable",
+    "enable": "Enable",
+    "disableIn": "Disable in {{environment}}",
+    "enableIn": "Enable in {{environment}}",
+    "clickToSetValue": "Click to set value",
+    "delete": {
+      "title": "Delete flag",
+      "description": "This will permanently delete {{key}} in all environments.",
+      "cancel": "Cancel",
+      "confirm": "Delete permanently"
+    },
+    "errors": {
+      "alreadyExists": "This flag already exists in this project.",
+      "general": "Something went wrong."
     }
   }
 }
