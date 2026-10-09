@@ -1,6 +1,7 @@
 import { Component, inject, signal, input, computed, OnInit } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { DatePipe } from "@angular/common";
+import { TranslatePipe } from "@ngx-translate/core";
 import { EnvironmentsService } from "../../core/api/environments.service";
 import { SdkKeysService } from "../../core/api/sdk-keys.service";
 import type { Environment, SdkKey } from "../../core/models/api.models";
@@ -13,7 +14,7 @@ interface EnvWithKeys {
 
 @Component({
   selector: "app-sdk-key-list",
-  imports: [ReactiveFormsModule, DatePipe],
+  imports: [ReactiveFormsModule, DatePipe, TranslatePipe],
   templateUrl: "sdk-key-list.html",
 })
 export class SdkKeyList implements OnInit {
@@ -114,7 +115,7 @@ export class SdkKeyList implements OnInit {
         this.saving.set(false);
       },
       error: () => {
-        this.formError.set("Algo salió mal.");
+        this.formError.set("sdkKeys.errors.general");
         this.saving.set(false);
       },
     });

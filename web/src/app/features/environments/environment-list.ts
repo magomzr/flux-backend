@@ -1,20 +1,21 @@
 import { Component, inject, signal, input, OnInit } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { DatePipe } from "@angular/common";
+import { TranslatePipe } from "@ngx-translate/core";
 import { EnvironmentsService } from "../../core/api/environments.service";
 import type { Environment } from "../../core/models/api.models";
 
 const PRESET_COLORS = [
-  { label: "Production", color: "#ef4444" },
-  { label: "Staging", color: "#f59e0b" },
-  { label: "Dev", color: "#22c55e" },
-  { label: "Indigo", color: "#6366f1" },
-  { label: "Cyan", color: "#06b6d4" },
+  { label: "environments.colors.production", color: "#ef4444" },
+  { label: "environments.colors.staging", color: "#f59e0b" },
+  { label: "environments.colors.development", color: "#22c55e" },
+  { label: "environments.colors.indigo", color: "#6366f1" },
+  { label: "environments.colors.cyan", color: "#06b6d4" },
 ];
 
 @Component({
   selector: "app-environment-list",
-  imports: [ReactiveFormsModule, DatePipe],
+  imports: [ReactiveFormsModule, DatePipe, TranslatePipe],
   templateUrl: "environment-list.html",
 })
 export class EnvironmentList implements OnInit {
@@ -68,7 +69,9 @@ export class EnvironmentList implements OnInit {
         this.saving.set(false);
       },
       error: (err) => {
-        this.formError.set(err.status === 409 ? "Slug already taken." : "Something went wrong.");
+        this.formError.set(
+          err.status === 409 ? "environments.errors.slugTaken" : "environments.errors.general",
+        );
         this.saving.set(false);
       },
     });

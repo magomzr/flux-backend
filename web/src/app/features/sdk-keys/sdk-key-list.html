@@ -1,8 +1,10 @@
 <div>
   <div class="mb-6">
-    <h2 class="text-base font-semibold" style="color: var(--text-primary)">SDK Keys</h2>
+    <h2 class="text-base font-semibold" style="color: var(--text-primary)">
+      {{ 'sdkKeys.title' | translate }}
+    </h2>
     <p class="text-sm mt-0.5" style="color: var(--text-muted)">
-      Una llave por ambiente. Úsala para autenticarte en el SDK.
+      {{ 'sdkKeys.description' | translate }}
     </p>
   </div>
 
@@ -30,14 +32,14 @@
           >{{ item.env.name }}</span
         >
         <span class="text-xs" style="color: var(--text-muted)"
-          >{{ item.keys.length }} key{{ item.keys.length !== 1 ? "s" : "" }}</span
+          >{{ 'sdkKeys.keyCount' | translate:{number: item.keys.length} }}</span
         >
         <button
           (click)="openCreateForm(item.env)"
           class="text-xs transition-colors cursor-pointer"
           style="color: var(--accent-text)"
         >
-          + Generar key
+          + {{ 'sdkKeys.generate' | translate }}
         </button>
       </div>
 
@@ -55,13 +57,13 @@
 
           @if (key.lastUsedAt) {
           <p class="text-xs" style="color: var(--text-muted)">
-            Last used {{ key.lastUsedAt | date: "MMM d" }}
+            {{ 'sdkKeys.lastUsed' | translate:{date: (key.lastUsedAt | date: "MMM d")} }}
           </p>
           } @if (!key.isActive) {
           <span
             class="text-xs px-2 py-0.5 rounded"
             style="color: var(--warning-fg); background-color: var(--warning-subtle)"
-            >Revoked</span
+            >{{ 'sdkKeys.revoked' | translate }}</span
           >
           } @if (key.isActive) {
           <button
@@ -69,7 +71,7 @@
             class="text-xs transition-colors cursor-pointer"
             style="color: var(--danger-fg)"
           >
-            Revocar
+            {{ 'sdkKeys.revoke' | translate }}
           </button>
           }
           <button
@@ -77,14 +79,14 @@
             class="text-xs transition-colors cursor-pointer"
             style="color: var(--danger-fg)"
           >
-            Eliminar
+            {{ 'sdkKeys.delete' | translate }}
           </button>
         </div>
         }
       </div>
       } @else {
       <div class="px-4 py-4 text-xs" style="color: var(--text-muted)">
-        No tienes keys para este ambiente.
+        {{ 'sdkKeys.empty' | translate }}
       </div>
       }
     </div>
@@ -103,18 +105,17 @@
       style="background-color: var(--bg-surface); border-color: var(--border)"
     >
       <h3 class="text-sm font-medium mb-4" style="color: var(--text-primary)">
-        Generar key para
-        <span style="color: var(--accent-text)">{{ creatingForEnv()!.name }}</span>
+        {{ 'sdkKeys.createTitle' | translate:{environment: creatingForEnv()!.name} }}
       </h3>
 
       <form [formGroup]="form" (ngSubmit)="createKey()" class="space-y-4">
         <div class="space-y-1">
           <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
-            >Etiqueta</label
+            >{{ 'sdkKeys.label' | translate }}</label
           >
           <input
             formControlName="name"
-            placeholder="Android dev key"
+            [placeholder]="'sdkKeys.labelPlaceholder' | translate"
             class="w-full rounded-lg px-3 py-2 text-sm border focus:outline-none focus:ring-2 focus:border-transparent"
             style="
               background-color: var(--input-bg);
@@ -134,7 +135,7 @@
             border: 1px solid var(--danger-fg);
           "
         >
-          {{ formError() }}
+          {{ formError() | translate }}
         </p>
         }
 
@@ -145,7 +146,7 @@
             class="text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
             style="color: var(--text-secondary)"
           >
-            Cancelar
+            {{ 'sdkKeys.cancel' | translate }}
           </button>
           <button
             type="submit"
@@ -153,7 +154,7 @@
             class="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             style="background-color: var(--accent); color: var(--accent-fg)"
           >
-            {{ saving() ? "Generando..." : "Generar" }}
+            {{ saving() ? ('sdkKeys.generating' | translate) : ('sdkKeys.generated' | translate) }}
           </button>
         </div>
       </form>
@@ -171,9 +172,11 @@
       class="border rounded-xl p-6 max-w-md w-full"
       style="background-color: var(--bg-surface); border-color: var(--border)"
     >
-      <h3 class="text-sm font-medium mb-1" style="color: var(--text-primary)">API key generada</h3>
+      <h3 class="text-sm font-medium mb-1" style="color: var(--text-primary)">
+        {{ 'sdkKeys.generatedModal.title' | translate }}
+      </h3>
       <p class="text-xs mb-4" style="color: var(--text-muted)">
-        Copia esta key ahora. No la volverás a ver.
+        {{ 'sdkKeys.generatedModal.description' | translate }}
       </p>
       <div
         class="rounded-lg px-3 py-2.5 font-mono text-xs break-all mb-4"
@@ -187,7 +190,7 @@
           class="text-sm font-medium px-4 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="background-color: var(--accent); color: var(--accent-fg)"
         >
-          Ya la he copiado
+          {{ 'sdkKeys.generatedModal.copied' | translate }}
         </button>
       </div>
     </div>
@@ -204,12 +207,11 @@
       class="border rounded-xl p-6 max-w-sm w-full"
       style="background-color: var(--bg-surface); border-color: var(--border)"
     >
-      <h3 class="text-sm font-medium mb-2" style="color: var(--text-primary)">Eliminar SDK key</h3>
+      <h3 class="text-sm font-medium mb-2" style="color: var(--text-primary)">
+        {{ 'sdkKeys.deleteModal.title' | translate }}
+      </h3>
       <p class="text-sm mb-5" style="color: var(--text-secondary)">
-        Esto eliminará permanentemente
-        <span class="font-medium" style="color: var(--text-primary)"
-          >{{ deletingKey()!.key.name }}</span
-        >. Cualquier SDK que lo esté usando dejará de funcionar de inmediato.
+        {{ 'sdkKeys.deleteModal.description' | translate:{name: deletingKey()!.key.name} }}
       </p>
       <div class="flex justify-end gap-2">
         <button
@@ -217,14 +219,14 @@
           class="text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="color: var(--text-secondary)"
         >
-          Cancelar
+          {{ 'sdkKeys.deleteModal.cancel' | translate }}
         </button>
         <button
           (click)="deleteKey()"
           class="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="background-color: var(--danger); color: #fff"
         >
-          Eliminar permanentemente
+          {{ 'sdkKeys.deleteModal.confirm' | translate }}
         </button>
       </div>
     </div>

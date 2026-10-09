@@ -259,5 +259,132 @@
       "alreadyExists": "This flag already exists in this project.",
       "general": "Something went wrong."
     }
+  },
+  "environments": {
+    "title": "Environments",
+    "counter": "{{number}} environments",
+    "new": "New environment",
+    "formTitle": "New environment",
+    "name": "Name",
+    "namePlaceholder": "Production",
+    "slug": "Slug",
+    "color": "Color",
+    "cancel": "Cancel",
+    "creating": "Creating...",
+    "create": "Create environment",
+    "empty": "No environments yet.",
+    "emptyHint": "Create at least one environment to manage flags.",
+    "default": "Default",
+    "deleteAction": "Delete",
+    "delete": {
+      "title": "Delete environment",
+      "description": "This will permanently delete {{name}} and all its flags and SDK keys.",
+      "cancel": "Cancel",
+      "confirm": "Delete permanently"
+    },
+    "colors": {
+      "production": "Production",
+      "staging": "Staging",
+      "development": "Development",
+      "indigo": "Indigo",
+      "cyan": "Cyan"
+    },
+    "errors": {
+      "slugTaken": "Slug already taken.",
+      "general": "Something went wrong."
+    }
+  },
+  "sdkKeys": {
+    "title": "SDK Keys",
+    "description": "One key per environment. Use it to authenticate with the SDK.",
+    "keyCount": "{{number}} keys",
+    "generate": "Generate key",
+    "lastUsed": "Last used {{date}}",
+    "revoked": "Revoked",
+    "revoke": "Revoke",
+    "delete": "Delete",
+    "empty": "You don't have any keys for this environment.",
+    "createTitle": "Generate a key for {{environment}}",
+    "label": "Label",
+    "labelPlaceholder": "Android dev key",
+    "cancel": "Cancel",
+    "generating": "Generating...",
+    "generated": "Generate",
+    "errors": {
+      "general": "Something went wrong."
+    },
+    "generatedModal": {
+      "title": "API key generated",
+      "description": "Copy this key now. You won't be able to see it again.",
+      "copied": "I've copied it"
+    },
+    "deleteModal": {
+      "title": "Delete SDK key",
+      "description": "This will permanently delete {{name}}. Any SDK using it will stop working immediately.",
+      "cancel": "Cancel",
+      "confirm": "Delete permanently"
+    }
+  },
+  "billing": {
+    "title": "Billing",
+    "description": "Usage, plan, and cost forecast for this month.",
+    "currentPlan": "Current plan",
+    "baseCostSuffix": "/month base",
+    "noActivePlan": "You don't have an active plan",
+    "cost": "Cost",
+    "monthToDate": "month to date",
+    "monthEndEstimate": "estimated at month end",
+    "overageCost": "+{{amount}} overage",
+    "period": "Period",
+    "dayOfMonth": "Day {{day}} of {{total}}",
+    "detailedUsage": "Detailed usage",
+    "evaluations": "Evaluations",
+    "projected": "projected at month end",
+    "overLimit": "+{{number}} over limit",
+    "storage": "Storage"
+  },
+  "audit": {
+    "title": "Audit log",
+    "description": "All actions performed in this tenant.",
+    "refresh": "Refresh",
+    "all": "All",
+    "clearFilters": "Clear filters",
+    "logsCount": "{{number}} logs",
+    "empty": "No logs.",
+    "columns": {
+      "action": "Action",
+      "entity": "Entity",
+      "details": "Details",
+      "date": "Date",
+      "ip": "IP"
+    },
+    "actions": {
+      "created": "Created",
+      "updated": "Updated",
+      "deleted": "Deleted",
+      "published": "Published",
+      "deactivated": "Deactivated",
+      "revoked": "Revoked",
+      "login": "Signed in",
+      "logout": "Signed out"
+    },
+    "entities": {
+      "flag": "Flag",
+      "flag_value": "Flag value",
+      "project": "Project",
+      "environment": "Environment",
+      "tenant": "Tenant",
+      "sdk_api_key": "SDK key"
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "showing": "Showing {{from}}–{{to}}",
+    "detail": {
+      "entity": "Entity",
+      "entityId": "Entity ID",
+      "user": "User",
+      "ip": "IP",
+      "details": "Details"
+    }
   }
 }

@@ -1,10 +1,29 @@
 import { Component, inject, signal, OnInit } from "@angular/core";
 import { DatePipe } from "@angular/common";
+import { TranslatePipe } from "@ngx-translate/core";
 import { AuditService } from "../../core/api/audit.service";
 import { AuthService } from "../../core/auth/auth.service";
 import type { AuditLog as AuditLogEntry } from "../../core/models/api.models";
 
 const ENTITY_TYPES = ["flag", "flag_value", "project", "environment", "tenant", "sdk_api_key"];
+const ACTION_LABEL_KEYS: Record<string, string> = {
+  created: "audit.actions.created",
+  updated: "audit.actions.updated",
+  deleted: "audit.actions.deleted",
+  published: "audit.actions.published",
+  deactivated: "audit.actions.deactivated",
+  revoked: "audit.actions.revoked",
+  login: "audit.actions.login",
+  logout: "audit.actions.logout",
+};
+const ENTITY_LABEL_KEYS: Record<string, string> = {
+  flag: "audit.entities.flag",
+  flag_value: "audit.entities.flag_value",
+  project: "audit.entities.project",
+  environment: "audit.entities.environment",
+  tenant: "audit.entities.tenant",
+  sdk_api_key: "audit.entities.sdk_api_key",
+};
 
 // Inline styles for action badges — uses CSS variables where possible
 const ACTION_STYLES: Record<string, string> = {
@@ -29,7 +48,7 @@ const PAGE_SIZE = 25;
 
 @Component({
   selector: "app-audit-log",
-  imports: [DatePipe],
+  imports: [DatePipe, TranslatePipe],
   templateUrl: "audit-log.html",
 })
 export class AuditLog implements OnInit {
@@ -102,6 +121,15 @@ export class AuditLog implements OnInit {
 
   actionStyle(action: string): string {
     return actionStyle(action);
+  }
+
+  actionLabel(action: string): string {
+    const verb = action.split(".")[1] ?? action;
+    return ACTION_LABEL_KEYS[verb] ?? action;
+  }
+
+  entityLabel(entityType: string): string {
+    return ENTITY_LABEL_KEYS[entityType] ?? entityType;
   }
 
   metadataPreview(metadata: Record<string, unknown>): string {

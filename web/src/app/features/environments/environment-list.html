@@ -2,9 +2,11 @@
   <!-- Header -->
   <div class="flex items-center justify-between mb-6">
     <div>
-      <h2 class="text-base font-semibold" style="color: var(--text-primary)">Ambientes</h2>
+      <h2 class="text-base font-semibold" style="color: var(--text-primary)">
+        {{ 'environments.title' | translate }}
+      </h2>
       <p class="text-sm mt-0.5" style="color: var(--text-muted)">
-        {{ environments().length }} ambientes
+        {{ 'environments.counter' | translate:{number: environments().length} }}
       </p>
     </div>
     <button
@@ -12,7 +14,7 @@
       class="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
       style="background-color: var(--accent); color: var(--accent-fg)"
     >
-      + Nuevo ambiente
+      + {{ 'environments.new' | translate }}
     </button>
   </div>
 
@@ -22,16 +24,18 @@
     class="border rounded-xl p-5 mb-6"
     style="background-color: var(--bg-surface); border-color: var(--border)"
   >
-    <h3 class="text-sm font-medium mb-4" style="color: var(--text-primary)">Nuevo ambiente</h3>
+    <h3 class="text-sm font-medium mb-4" style="color: var(--text-primary)">
+      {{ 'environments.formTitle' | translate }}
+    </h3>
     <form [formGroup]="form" (ngSubmit)="create()" class="space-y-4">
       <div class="grid grid-cols-2 gap-4">
         <div class="space-y-1">
           <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
-            >Nombre</label
+            >{{ 'environments.name' | translate }}</label
           >
           <input
             formControlName="name"
-            placeholder="Producción"
+            [placeholder]="'environments.namePlaceholder' | translate"
             class="w-full rounded-lg px-3 py-2 text-sm border focus:outline-none focus:ring-2 focus:border-transparent"
             style="
               background-color: var(--input-bg);
@@ -43,7 +47,7 @@
         </div>
         <div class="space-y-1">
           <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
-            >Slug</label
+            >{{ 'environments.slug' | translate }}</label
           >
           <input
             formControlName="slug"
@@ -62,14 +66,14 @@
       <!-- Color picker -->
       <div class="space-y-2">
         <label class="text-xs uppercase tracking-wider" style="color: var(--text-muted)"
-          >Color</label
+          >{{ 'environments.color' | translate }}</label
         >
         <div class="flex items-center gap-2">
           @for (preset of presetColors; track preset.color) {
           <button
             type="button"
             (click)="form.patchValue({ color: preset.color })"
-            [title]="preset.label"
+            [title]="preset.label | translate"
             class="w-6 h-6 rounded-full border-2 transition-all cursor-pointer"
             [style.background-color]="preset.color"
             [style.border-color]="
@@ -103,7 +107,7 @@
           border: 1px solid var(--danger-fg);
         "
       >
-        {{ formError() }}
+        {{ formError() | translate }}
       </p>
       }
 
@@ -114,7 +118,7 @@
           class="text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="color: var(--text-secondary)"
         >
-          Cancelar
+          {{ 'environments.cancel' | translate }}
         </button>
         <button
           type="submit"
@@ -122,7 +126,8 @@
           class="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           style="background-color: var(--accent); color: var(--accent-fg)"
         >
-          {{ saving() ? "Creando..." : "Crear ambiente" }}
+          {{ saving() ? ('environments.creating' | translate) : ('environments.create' | translate)
+          }}
         </button>
       </div>
     </form>
@@ -144,9 +149,9 @@
     class="text-center py-12 border border-dashed rounded-xl"
     style="border-color: var(--border)"
   >
-    <p class="text-sm" style="color: var(--text-muted)">No hay ambientes aún.</p>
+    <p class="text-sm" style="color: var(--text-muted)">{{ 'environments.empty' | translate }}</p>
     <p class="text-xs mt-1" style="color: var(--text-muted)">
-      Crea al menos un ambiente para administrar flags.
+      {{ 'environments.emptyHint' | translate }}
     </p>
   </div>
   }
@@ -173,7 +178,7 @@
           <span
             class="text-xs px-1.5 py-0.5 rounded"
             style="color: var(--text-muted); background-color: var(--bg-elevated)"
-            >default</span
+            >{{ 'environments.default' | translate }}</span
           >
           }
         </div>
@@ -196,7 +201,7 @@
         class="transition-colors cursor-pointer text-xs ml-2"
         style="color: var(--danger-fg)"
       >
-        Eliminar
+        {{ 'environments.deleteAction' | translate }}
       </button>
     </div>
     }
@@ -213,13 +218,11 @@
       class="border rounded-xl p-6 max-w-sm w-full"
       style="background-color: var(--bg-surface); border-color: var(--border)"
     >
-      <h3 class="text-sm font-medium mb-2" style="color: var(--text-primary)">Eliminar ambiente</h3>
+      <h3 class="text-sm font-medium mb-2" style="color: var(--text-primary)">
+        {{ 'environments.delete.title' | translate }}
+      </h3>
       <p class="text-sm mb-5" style="color: var(--text-secondary)">
-        Esto eliminará permanentemente
-        <span class="font-medium" style="color: var(--text-primary)"
-          >{{ deletingEnv()!.name }}</span
-        >
-        y todas sus flags y SDK keys.
+        {{ 'environments.delete.description' | translate:{name: deletingEnv()!.name} }}
       </p>
       <div class="flex justify-end gap-2">
         <button
@@ -227,14 +230,14 @@
           class="text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="color: var(--text-secondary)"
         >
-          Cancelar
+          {{ 'environments.delete.cancel' | translate }}
         </button>
         <button
           (click)="deleteEnv()"
           class="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           style="background-color: var(--danger); color: #fff"
         >
-          Eliminar permanentemente
+          {{ 'environments.delete.confirm' | translate }}
         </button>
       </div>
     </div>

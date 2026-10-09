@@ -1,13 +1,14 @@
 import { Component, inject, signal, computed, OnInit } from "@angular/core";
 import { ReactiveFormsModule } from "@angular/forms";
 import { DecimalPipe, CurrencyPipe } from "@angular/common";
+import { TranslatePipe } from "@ngx-translate/core";
 import { BillingService, CostEstimate } from "../../core/api/billing.service";
 import { AuthService } from "../../core/auth/auth.service";
 import type { Subscription, UsageForecast } from "../../core/models/api.models";
 
 @Component({
   selector: "app-billing",
-  imports: [ReactiveFormsModule, DecimalPipe, CurrencyPipe],
+  imports: [ReactiveFormsModule, DecimalPipe, CurrencyPipe, TranslatePipe],
   templateUrl: "billing.html",
 })
 export class Billing implements OnInit {

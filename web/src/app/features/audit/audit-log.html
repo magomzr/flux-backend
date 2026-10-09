@@ -2,9 +2,11 @@
   <!-- Header -->
   <div class="flex items-center justify-between mb-6">
     <div>
-      <h1 class="text-lg font-semibold" style="color: var(--text-primary)">Auditoría</h1>
+      <h1 class="text-lg font-semibold" style="color: var(--text-primary)">
+        {{ 'audit.title' | translate }}
+      </h1>
       <p class="text-sm mt-0.5" style="color: var(--text-muted)">
-        Todas las acciones realizadas en este tenant.
+        {{ 'audit.description' | translate }}
       </p>
     </div>
     <button
@@ -12,7 +14,7 @@
       class="text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
       style="color: var(--text-secondary)"
     >
-      ↻ Refrescar
+      ↻ {{ 'audit.refresh' | translate }}
     </button>
   </div>
 
@@ -29,9 +31,9 @@
         --tw-ring-color: var(--input-focus);
       "
     >
-      <option value="">Todo</option>
+      <option value="">{{ 'audit.all' | translate }}</option>
       @for (type of entityTypes; track type) {
-      <option [value]="type">{{ type }}</option>
+      <option [value]="type">{{ entityLabel(type) | translate }}</option>
       }
     </select>
 
@@ -41,11 +43,13 @@
       class="text-xs transition-colors cursor-pointer"
       style="color: var(--text-muted)"
     >
-      Limpiar filtros
+      {{ 'audit.clearFilters' | translate }}
     </button>
     }
 
-    <span class="text-xs ml-auto" style="color: var(--text-muted)"> {{ logs().length }} logs </span>
+    <span class="text-xs ml-auto" style="color: var(--text-muted)">
+      {{ 'audit.logsCount' | translate:{number: logs().length} }}
+    </span>
   </div>
 
   <!-- Loading -->
@@ -63,7 +67,7 @@
     class="text-center py-16 border border-dashed rounded-xl"
     style="border-color: var(--border)"
   >
-    <p class="text-sm" style="color: var(--text-muted)">No hay logs.</p>
+    <p class="text-sm" style="color: var(--text-muted)">{{ 'audit.empty' | translate }}</p>
   </div>
   }
 
@@ -77,31 +81,31 @@
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium"
             style="color: var(--text-muted)"
           >
-            Acción
+            {{ 'audit.columns.action' | translate }}
           </th>
           <th
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium"
             style="color: var(--text-muted)"
           >
-            Entidad
+            {{ 'audit.columns.entity' | translate }}
           </th>
           <th
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium hidden md:table-cell"
             style="color: var(--text-muted)"
           >
-            Detalles
+            {{ 'audit.columns.details' | translate }}
           </th>
           <th
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium"
             style="color: var(--text-muted)"
           >
-            Fecha
+            {{ 'audit.columns.date' | translate }}
           </th>
           <th
             class="text-left text-xs uppercase tracking-wider px-4 py-3 font-medium hidden lg:table-cell"
             style="color: var(--text-muted)"
           >
-            IP
+            {{ 'audit.columns.ip' | translate }}
           </th>
         </tr>
       </thead>
@@ -118,14 +122,14 @@
               class="inline-block text-xs font-mono px-2 py-0.5 rounded"
               [style]="actionStyle(log.action)"
             >
-              {{ log.action }}
+              {{ actionLabel(log.action) | translate }}
             </span>
           </td>
 
           <!-- Entity -->
           <td class="px-4 py-3">
             <p class="text-xs font-mono" style="color: var(--text-secondary)">
-              {{ log.entityType }}
+              {{ entityLabel(log.entityType) | translate }}
             </p>
             <p class="text-xs font-mono mt-0.5" style="color: var(--text-muted)">
               {{ log.entityId.slice(0, 8) }}…
@@ -169,11 +173,11 @@
       class="text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
       style="color: var(--text-secondary)"
     >
-      ← Anterior
+      ← {{ 'audit.previous' | translate }}
     </button>
 
     <span class="text-xs" style="color: var(--text-muted)">
-      Mostrando {{ offset() + 1 }}–{{ offset() + logs().length }}
+      {{ 'audit.showing' | translate:{from: offset() + 1, to: offset() + logs().length} }}
     </span>
 
     <button
@@ -182,7 +186,7 @@
       class="text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
       style="color: var(--text-secondary)"
     >
-      Siguiente →
+      {{ 'audit.next' | translate }} →
     </button>
   </div>
   }
@@ -207,7 +211,7 @@
           class="inline-block text-xs font-mono px-2 py-0.5 rounded mb-2"
           [style]="actionStyle(detailLog()!.action)"
         >
-          {{ detailLog()!.action }}
+          {{ actionLabel(detailLog()!.action) | translate }}
         </span>
         <p class="text-xs font-mono" style="color: var(--text-muted)">
           {{ detailLog()!.createdAt | date:'MMM d, y · HH:mm:ss' }}
@@ -226,25 +230,33 @@
     <div class="space-y-3">
       <div class="grid grid-cols-2 gap-3">
         <div class="rounded-lg px-3 py-2.5" style="background-color: var(--bg-elevated)">
-          <p class="text-xs mb-1" style="color: var(--text-muted)">Entidad</p>
+          <p class="text-xs mb-1" style="color: var(--text-muted)">
+            {{ 'audit.detail.entity' | translate }}
+          </p>
           <p class="text-xs font-mono" style="color: var(--text-primary)">
-            {{ detailLog()!.entityType }}
+            {{ entityLabel(detailLog()!.entityType) | translate }}
           </p>
         </div>
         <div class="rounded-lg px-3 py-2.5" style="background-color: var(--bg-elevated)">
-          <p class="text-xs mb-1" style="color: var(--text-muted)">ID de la entidad</p>
+          <p class="text-xs mb-1" style="color: var(--text-muted)">
+            {{ 'audit.detail.entityId' | translate }}
+          </p>
           <p class="text-xs font-mono break-all" style="color: var(--text-primary)">
             {{ detailLog()!.entityId }}
           </p>
         </div>
         <div class="rounded-lg px-3 py-2.5" style="background-color: var(--bg-elevated)">
-          <p class="text-xs mb-1" style="color: var(--text-muted)">Usuario</p>
+          <p class="text-xs mb-1" style="color: var(--text-muted)">
+            {{ 'audit.detail.user' | translate }}
+          </p>
           <p class="text-xs font-mono break-all" style="color: var(--text-primary)">
             {{ detailLog()!.userEmail ?? detailLog()!.userId ?? '—' }}
           </p>
         </div>
         <div class="rounded-lg px-3 py-2.5" style="background-color: var(--bg-elevated)">
-          <p class="text-xs mb-1" style="color: var(--text-muted)">IP</p>
+          <p class="text-xs mb-1" style="color: var(--text-muted)">
+            {{ 'audit.detail.ip' | translate }}
+          </p>
           <p class="text-xs font-mono" style="color: var(--text-primary)">
             {{ detailLog()!.ip ?? '—' }}
           </p>
@@ -253,7 +265,9 @@
 
       @if (detailLog()!.metadata) {
       <div class="rounded-lg px-3 py-2.5" style="background-color: var(--mono-bg)">
-        <p class="text-xs mb-2" style="color: var(--text-muted)">Detalles</p>
+        <p class="text-xs mb-2" style="color: var(--text-muted)">
+          {{ 'audit.detail.details' | translate }}
+        </p>
         <pre
           class="text-xs font-mono whitespace-pre-wrap break-all"
           style="color: var(--mono-text)"

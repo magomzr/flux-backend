@@ -259,5 +259,132 @@
       "alreadyExists": "Esta flag ya existe en este proyecto.",
       "general": "Algo salió mal."
     }
+  },
+  "environments": {
+    "title": "Ambientes",
+    "counter": "{{number}} ambientes",
+    "new": "Nuevo ambiente",
+    "formTitle": "Nuevo ambiente",
+    "name": "Nombre",
+    "namePlaceholder": "Producción",
+    "slug": "Slug",
+    "color": "Color",
+    "cancel": "Cancelar",
+    "creating": "Creando...",
+    "create": "Crear ambiente",
+    "empty": "Aún no hay ambientes.",
+    "emptyHint": "Crea al menos un ambiente para administrar flags.",
+    "default": "Predeterminado",
+    "deleteAction": "Eliminar",
+    "delete": {
+      "title": "Eliminar ambiente",
+      "description": "Se eliminarán permanentemente {{name}} y todas sus flags y SDK keys.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar permanentemente"
+    },
+    "colors": {
+      "production": "Producción",
+      "staging": "Preproducción",
+      "development": "Desarrollo",
+      "indigo": "Índigo",
+      "cyan": "Cian"
+    },
+    "errors": {
+      "slugTaken": "Este slug ya está en uso.",
+      "general": "Algo salió mal."
+    }
+  },
+  "sdkKeys": {
+    "title": "SDK Keys",
+    "description": "Una key por ambiente. Úsala para autenticarte en el SDK.",
+    "keyCount": "{{number}} keys",
+    "generate": "Generar key",
+    "lastUsed": "Último uso {{date}}",
+    "revoked": "Revocada",
+    "revoke": "Revocar",
+    "delete": "Eliminar",
+    "empty": "No tienes keys para este ambiente.",
+    "createTitle": "Generar key para {{environment}}",
+    "label": "Etiqueta",
+    "labelPlaceholder": "Android dev key",
+    "cancel": "Cancelar",
+    "generating": "Generando...",
+    "generated": "Generar",
+    "errors": {
+      "general": "Algo salió mal."
+    },
+    "generatedModal": {
+      "title": "API key generada",
+      "description": "Copia esta key ahora. No la volverás a ver.",
+      "copied": "Ya la he copiado"
+    },
+    "deleteModal": {
+      "title": "Eliminar SDK key",
+      "description": "Se eliminará permanentemente {{name}}. Cualquier SDK que la esté usando dejará de funcionar de inmediato.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar permanentemente"
+    }
+  },
+  "billing": {
+    "title": "Facturación",
+    "description": "Uso, plan y pronóstico de costos para este mes.",
+    "currentPlan": "Plan actual",
+    "baseCostSuffix": "/mes base",
+    "noActivePlan": "No tienes un plan activo",
+    "cost": "Costo",
+    "monthToDate": "en lo que va del mes",
+    "monthEndEstimate": "estimado a fin de mes",
+    "overageCost": "+{{amount}} de exceso",
+    "period": "Periodo",
+    "dayOfMonth": "Día {{day}} de {{total}}",
+    "detailedUsage": "Uso detallado",
+    "evaluations": "Evaluaciones",
+    "projected": "estimado a fin de mes",
+    "overLimit": "+{{number}} sobre el límite",
+    "storage": "Almacenamiento"
+  },
+  "audit": {
+    "title": "Auditoría",
+    "description": "Todas las acciones realizadas en este tenant.",
+    "refresh": "Actualizar",
+    "all": "Todo",
+    "clearFilters": "Limpiar filtros",
+    "logsCount": "{{number}} registros",
+    "empty": "No hay registros.",
+    "columns": {
+      "action": "Acción",
+      "entity": "Entidad",
+      "details": "Detalles",
+      "date": "Fecha",
+      "ip": "IP"
+    },
+    "actions": {
+      "created": "Creado",
+      "updated": "Actualizado",
+      "deleted": "Eliminado",
+      "published": "Publicado",
+      "deactivated": "Desactivado",
+      "revoked": "Revocado",
+      "login": "Inició sesión",
+      "logout": "Cerró sesión"
+    },
+    "entities": {
+      "flag": "Flag",
+      "flag_value": "Valor de flag",
+      "project": "Proyecto",
+      "environment": "Ambiente",
+      "tenant": "Tenant",
+      "sdk_api_key": "SDK key"
+    },
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "showing": "Mostrando {{from}}–{{to}}",
+    "detail": {
+      "entity": "Entidad",
+      "entityId": "ID de la entidad",
+      "user": "Usuario",
+      "ip": "IP",
+      "details": "Detalles"
+    }
   }
 }
