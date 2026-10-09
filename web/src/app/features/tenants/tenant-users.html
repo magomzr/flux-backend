@@ -20,8 +20,8 @@
           'tenantUsers.title' | translate }}
         </h1>
         <p class="text-sm mt-0.5" style="color: var(--text-muted)">
-          {{ 'tenantUsers.counter' | translate:{number: users().length, email: tenant()?.email ??
-          ''} }}
+          {{ (users().length === 1 ? 'tenantUsers.counter.one' : 'tenantUsers.counter.other') |
+          translate:{number: users().length, email: tenant()?.email ?? ''} }}
         </p>
       </div>
     </div>

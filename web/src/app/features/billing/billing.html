@@ -24,8 +24,8 @@
         {{ usage()!.plan!.name }}
       </p>
       <p class="text-sm mt-1" style="color: var(--text-secondary)">
-        {{ usage()!.plan!.baseCostUsd | currency:'USD':'symbol':'1.0-0' }}{{
-        'billing.baseCostSuffix' | translate }}
+        {{ 'billing.baseCost' | translate:{amount: (usage()!.plan!.baseCostUsd |
+        currency:'USD':'symbol':'1.0-0')} }}
       </p>
       } @else {
       <p class="text-sm" style="color: var(--text-muted)">
@@ -134,7 +134,7 @@
           <p class="text-xs mt-0.5" style="color: var(--text-muted)">
             {{ 'billing.monthEndEstimate' | translate }} @if (evalOverage()) { ·
             <span style="color: var(--warning-fg)">
-              {{ 'billing.overLimit' | translate:{number: (evalOverageCount() | number)} }}
+              {{ 'billing.projectedIncrease' | translate:{number: (evalOverageCount() | number)} }}
             </span>
             }
           </p>

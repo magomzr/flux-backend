@@ -30,7 +30,7 @@
       "update": "Actualizar",
       "loading": "Guardando..."
     },
-    "success": "Contraseña actualizada exitosamente",
+    "success": "Contraseña actualizada correctamente",
     "errors": {
       "currentPasswordIncorrect": "La contraseña actual es incorrecta.",
       "general": "Algo salió mal."
@@ -49,7 +49,10 @@
   },
   "tenants": {
     "title": "Tenants",
-    "counter": "{{number}} en total",
+    "counter": {
+      "one": "{{number}} tenant",
+      "other": "{{number}} tenants"
+    },
     "newTenantButton": "Nuevo tenant",
     "table": {
       "name": "Nombre",
@@ -68,7 +71,7 @@
     },
     "form": {
       "title": "Nuevo tenant",
-      "description": "Se creará automáticamente una cuenta tenant_admin con las credenciales de abajo.",
+      "description": "Se creará automáticamente una cuenta de administrador con los datos de abajo.",
       "tenantInfo": "Datos del tenant",
       "name": "Nombre",
       "slug": "Slug",
@@ -85,7 +88,7 @@
     "empty": "Aún no hay tenants.",
     "credentials": {
       "title": "Tenant creado. Guarda estas credenciales",
-      "description": "La contraseña del administrador sólo se mostrará una vez. Cópiala ahora y compártela de forma segura con el cliente.",
+      "description": "La contraseña del administrador solo se mostrará una vez. Cópiala ahora y compártela de forma segura con el cliente.",
       "tenant": "Tenant",
       "adminName": "Nombre del administrador",
       "adminEmail": "Correo electrónico del administrador",
@@ -107,7 +110,10 @@
     "breadcrumb": "Tenants",
     "title": "Usuarios",
     "tenantFallback": "Tenant",
-    "counter": "{{number}} miembros · {{email}}",
+    "counter": {
+      "one": "{{number}} miembro · {{email}}",
+      "other": "{{number}} miembros · {{email}}"
+    },
     "empty": "No hay usuarios en este tenant.",
     "columns": {
       "member": "Miembro",
@@ -138,7 +144,10 @@
   },
   "users": {
     "title": "Equipo",
-    "counter": "{{number}} miembros",
+    "counter": {
+      "one": "{{number}} miembro",
+      "other": "{{number}} miembros"
+    },
     "add": "Agregar miembro",
     "new": "Nuevo miembro",
     "name": "Nombre",
@@ -198,7 +207,10 @@
   },
   "projects": {
     "title": "Proyectos",
-    "counter": "{{number}} en total",
+    "counter": {
+      "one": "{{number}} proyecto",
+      "other": "{{number}} proyectos"
+    },
     "new": "Nuevo proyecto",
     "formTitle": "Nuevo proyecto",
     "name": "Nombre",
@@ -225,18 +237,21 @@
     "tabs": {
       "environments": "Ambientes",
       "flags": "Flags",
-      "sdkKeys": "Claves del SDK"
+      "sdkKeys": "SDK Keys"
     }
   },
   "flags": {
     "title": "Flags",
-    "counter": "{{number}} flags",
+    "counter": {
+      "one": "{{number}} flag",
+      "other": "{{number}} flags"
+    },
     "new": "Nueva flag",
     "createDisabled": "Crea al menos un ambiente primero",
     "createTitle": "Crear una nueva flag",
     "formTitle": "Nueva flag",
     "key": "Key",
-    "keyHelp": "sólo minúsculas, números y guiones bajos",
+    "keyHelp": "solo minúsculas, números y guiones bajos",
     "name": "Nombre",
     "type": "Tipo",
     "description": "Descripción",
@@ -273,7 +288,10 @@
   },
   "environments": {
     "title": "Ambientes",
-    "counter": "{{number}} ambientes",
+    "counter": {
+      "one": "{{number}} ambiente",
+      "other": "{{number}} ambientes"
+    },
     "new": "Nuevo ambiente",
     "formTitle": "Nuevo ambiente",
     "name": "Nombre",
@@ -307,8 +325,11 @@
   },
   "sdkKeys": {
     "title": "SDK Keys",
-    "description": "Una key por ambiente. Úsala para autenticarte en el SDK.",
-    "keyCount": "{{number}} keys",
+    "description": "Una key por ambiente. Úsala para autenticarte con el SDK.",
+    "keyCount": {
+      "one": "{{number}} key",
+      "other": "{{number}} keys"
+    },
     "generate": "Generar key",
     "lastUsed": "Último uso {{date}}",
     "revoked": "Revocada",
@@ -326,12 +347,12 @@
     },
     "generatedModal": {
       "title": "API key generada",
-      "description": "Copia esta key ahora. No la volverás a ver.",
+      "description": "Copia esta key ahora. No volverás a verla.",
       "copied": "Ya la he copiado"
     },
     "deleteModal": {
       "title": "Eliminar SDK key",
-      "description": "Se eliminará permanentemente {{name}}. Cualquier SDK que la esté usando dejará de funcionar de inmediato.",
+      "description": "Se eliminará permanentemente {{name}}. Cualquier integración que use esta key dejará de funcionar de inmediato.",
       "cancel": "Cancelar",
       "confirm": "Eliminar permanentemente"
     }
@@ -340,7 +361,7 @@
     "title": "Facturación",
     "description": "Uso, plan y pronóstico de costos para este mes.",
     "currentPlan": "Plan actual",
-    "baseCostSuffix": "/mes base",
+    "baseCost": "Precio base: {{amount}} al mes",
     "noActivePlan": "No tienes un plan activo",
     "cost": "Costo",
     "monthToDate": "en lo que va del mes",
@@ -351,7 +372,7 @@
     "detailedUsage": "Uso detallado",
     "evaluations": "Evaluaciones",
     "projected": "estimado a fin de mes",
-    "overLimit": "+{{number}} sobre el límite",
+    "projectedIncrease": "+{{number}} evaluaciones adicionales estimadas",
     "storage": "Almacenamiento"
   },
   "audit": {
@@ -360,7 +381,10 @@
     "refresh": "Actualizar",
     "all": "Todo",
     "clearFilters": "Limpiar filtros",
-    "logsCount": "{{number}} registros",
+    "logsCount": {
+      "one": "{{number}} registro",
+      "other": "{{number}} registros"
+    },
     "empty": "No hay registros.",
     "columns": {
       "action": "Acción",

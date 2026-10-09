@@ -49,7 +49,10 @@
   },
   "tenants": {
     "title": "Tenants",
-    "counter": "{{number}} total",
+    "counter": {
+      "one": "{{number}} tenant",
+      "other": "{{number}} tenants"
+    },
     "newTenantButton": "New tenant",
     "table": {
       "name": "Name",
@@ -68,7 +71,7 @@
     },
     "form": {
       "title": "New tenant",
-      "description": "A tenant_admin account will be created automatically with the credentials below.",
+      "description": "An administrator account will be created automatically using the details below.",
       "tenantInfo": "Tenant details",
       "name": "Name",
       "slug": "Slug",
@@ -107,7 +110,10 @@
     "breadcrumb": "Tenants",
     "title": "Users",
     "tenantFallback": "Tenant",
-    "counter": "{{number}} members · {{email}}",
+    "counter": {
+      "one": "{{number}} member · {{email}}",
+      "other": "{{number}} members · {{email}}"
+    },
     "empty": "No users in this tenant.",
     "columns": {
       "member": "Member",
@@ -138,7 +144,10 @@
   },
   "users": {
     "title": "Team",
-    "counter": "{{number}} members",
+    "counter": {
+      "one": "{{number}} member",
+      "other": "{{number}} members"
+    },
     "add": "Add member",
     "new": "New member",
     "name": "Name",
@@ -198,7 +207,10 @@
   },
   "projects": {
     "title": "Projects",
-    "counter": "{{number}} total",
+    "counter": {
+      "one": "{{number}} project",
+      "other": "{{number}} projects"
+    },
     "new": "New project",
     "formTitle": "New project",
     "name": "Name",
@@ -230,7 +242,10 @@
   },
   "flags": {
     "title": "Flags",
-    "counter": "{{number}} flags",
+    "counter": {
+      "one": "{{number}} flag",
+      "other": "{{number}} flags"
+    },
     "new": "New flag",
     "createDisabled": "Create at least one environment first",
     "createTitle": "Create a new flag",
@@ -273,7 +288,10 @@
   },
   "environments": {
     "title": "Environments",
-    "counter": "{{number}} environments",
+    "counter": {
+      "one": "{{number}} environment",
+      "other": "{{number}} environments"
+    },
     "new": "New environment",
     "formTitle": "New environment",
     "name": "Name",
@@ -308,7 +326,10 @@
   "sdkKeys": {
     "title": "SDK Keys",
     "description": "One key per environment. Use it to authenticate with the SDK.",
-    "keyCount": "{{number}} keys",
+    "keyCount": {
+      "one": "{{number}} key",
+      "other": "{{number}} keys"
+    },
     "generate": "Generate key",
     "lastUsed": "Last used {{date}}",
     "revoked": "Revoked",
@@ -340,7 +361,7 @@
     "title": "Billing",
     "description": "Usage, plan, and cost forecast for this month.",
     "currentPlan": "Current plan",
-    "baseCostSuffix": "/month base",
+    "baseCost": "Base price: {{amount}} per month",
     "noActivePlan": "You don't have an active plan",
     "cost": "Cost",
     "monthToDate": "month to date",
@@ -351,7 +372,7 @@
     "detailedUsage": "Detailed usage",
     "evaluations": "Evaluations",
     "projected": "projected at month end",
-    "overLimit": "+{{number}} over limit",
+    "projectedIncrease": "+{{number}} additional projected evaluations",
     "storage": "Storage"
   },
   "audit": {
@@ -360,7 +381,10 @@
     "refresh": "Refresh",
     "all": "All",
     "clearFilters": "Clear filters",
-    "logsCount": "{{number}} logs",
+    "logsCount": {
+      "one": "{{number}} log",
+      "other": "{{number}} logs"
+    },
     "empty": "No logs.",
     "columns": {
       "action": "Action",

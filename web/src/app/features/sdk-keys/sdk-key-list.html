@@ -32,7 +32,8 @@
           >{{ item.env.name }}</span
         >
         <span class="text-xs" style="color: var(--text-muted)"
-          >{{ 'sdkKeys.keyCount' | translate:{number: item.keys.length} }}</span
+          >{{ (item.keys.length === 1 ? 'sdkKeys.keyCount.one' : 'sdkKeys.keyCount.other') |
+          translate:{number: item.keys.length} }}</span
         >
         <button
           (click)="openCreateForm(item.env)"

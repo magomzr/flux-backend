@@ -6,7 +6,8 @@
         {{ 'environments.title' | translate }}
       </h2>
       <p class="text-sm mt-0.5" style="color: var(--text-muted)">
-        {{ 'environments.counter' | translate:{number: environments().length} }}
+        {{ (environments().length === 1 ? 'environments.counter.one' : 'environments.counter.other')
+        | translate:{number: environments().length} }}
       </p>
     </div>
     <button

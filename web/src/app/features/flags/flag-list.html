@@ -6,7 +6,8 @@
         {{ 'flags.title' | translate }}
       </h2>
       <p class="text-sm mt-0.5" style="color: var(--text-muted)">
-        {{ 'flags.counter' | translate:{number: rows().length} }}
+        {{ (rows().length === 1 ? 'flags.counter.one' : 'flags.counter.other') | translate:{number:
+        rows().length} }}
       </p>
     </div>
     <button

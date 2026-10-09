@@ -6,7 +6,8 @@
         {{ 'projects.title' | translate }}
       </h1>
       <p class="text-sm mt-0.5" style="color: var(--text-muted)">
-        {{ 'projects.counter' | translate:{number: projects().length} }}
+        {{ (projects().length === 1 ? 'projects.counter.one' : 'projects.counter.other') |
+        translate:{number: projects().length} }}
       </p>
     </div>
     <button

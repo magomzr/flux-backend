@@ -48,7 +48,8 @@
     }
 
     <span class="text-xs ml-auto" style="color: var(--text-muted)">
-      {{ 'audit.logsCount' | translate:{number: logs().length} }}
+      {{ (logs().length === 1 ? 'audit.logsCount.one' : 'audit.logsCount.other') |
+      translate:{number: logs().length} }}
     </span>
   </div>
 
